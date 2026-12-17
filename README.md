@@ -53,6 +53,10 @@ js/main.js        main page
 js/book.js        booking page
 ```
 
+## Presentation
+
+An Albanian PDF presentation of the site is published at https://ariongj.github.io/barber/prezantimi.pdf. Its source and build scripts are in `presentation/`.
+
 ## Running and publishing
 
 Open the site through any static server, e.g. `python3 -m http.server`, then visit http://localhost:8000.

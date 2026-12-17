@@ -1,0 +1,384 @@
+<!doctype html>
+<html lang="sq">
+<head>
+<meta charset="utf-8" />
+<title>Privé Hair Studio · Prezantimi i faqes</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800;900&family=Instrument+Serif:ital@0;1&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+<style>
+  @page { size: 1920px 1080px; margin: 0; }
+  :root {
+    --ink: #0f0e0d; --ink-2: #171513; --ink-3: #201d1a; --bone: #efe8dc; --bone-2: #e5dccd; --bone-3: #d6cbb9; --paper: #f7f3ec;
+    --red: #d23b2a; --blue: #2848a8; --muted: #a39a8c; --muted-d: #6d6559;
+    --display: "Big Shoulders Display", Impact, sans-serif; --serif: "Instrument Serif", serif; --sans: "Manrope", sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body { font: 500 26px/1.45 var(--sans); color: var(--ink); -webkit-font-smoothing: antialiased; }
+  .slide {
+    position: relative; width: 1920px; height: 1080px; overflow: hidden; padding: 92px 120px 110px;
+    background: var(--bone); page-break-after: always; break-after: page;
+  }
+  .slide:last-child { page-break-after: auto; break-after: auto; }
+  .dark { background: var(--ink); color: var(--bone); }
+  h1, h2, h3, p { margin: 0; }
+  em { font-style: italic; }
+
+  /* type */
+  .kicker { display: flex; align-items: center; gap: 14px; margin-bottom: 22px; font: 800 18px var(--sans); letter-spacing: .24em; text-transform: uppercase; }
+  .kicker b { display: inline-grid; place-items: center; height: 32px; padding: 0 12px; border-radius: 999px; background: var(--red); color: #fff; letter-spacing: .06em; }
+  .title { font: 900 104px/.88 var(--display); text-transform: uppercase; letter-spacing: -.005em; }
+  .title em { font: italic 400 1.04em/0 var(--serif); text-transform: none; color: var(--red); letter-spacing: -.02em; }
+  .lead { margin-top: 26px; max-width: 900px; font-size: 28px; color: var(--muted-d); }
+  .dark .lead { color: var(--muted); }
+
+  /* footer */
+  .foot { position: absolute; left: 120px; right: 120px; bottom: 42px; display: flex; justify-content: space-between; align-items: center; font: 700 16px var(--sans); letter-spacing: .14em; text-transform: uppercase; color: var(--muted-d); }
+  .dark .foot { color: #6f685f; }
+  .foot__brand { display: flex; align-items: center; gap: 12px; }
+  .pole-mark { display: inline-block; width: 11px; height: 28px; border-radius: 6px; box-shadow: 0 0 0 2px currentColor; background: repeating-linear-gradient(-35deg, var(--bone) 0 4px, var(--red) 4px 8px, var(--bone) 8px 12px, var(--blue) 12px 16px); }
+
+  /* frames */
+  .browser { border-radius: 18px; overflow: hidden; background: var(--ink-2); box-shadow: 0 40px 80px -40px rgba(0,0,0,.55), 0 0 0 1px rgba(0,0,0,.12); }
+  .dark .browser { box-shadow: 0 40px 80px -30px rgba(0,0,0,.9), 0 0 0 1px rgba(239,232,220,.12); }
+  .browser__bar { display: flex; align-items: center; gap: 9px; height: 42px; padding: 0 16px; background: #26231f; }
+  .browser__bar i { width: 12px; height: 12px; border-radius: 50%; background: #5a544c; }
+  .browser__bar i:nth-child(1) { background: #e0675a; } .browser__bar i:nth-child(2) { background: #e3b34f; } .browser__bar i:nth-child(3) { background: #69b56c; }
+  .browser__bar span { margin-left: 18px; flex: 1; max-width: 560px; height: 26px; border-radius: 999px; background: #34302b; color: #b8afa1; font: 600 14px/26px var(--sans); padding: 0 14px; }
+  .browser img { display: block; width: 100%; }
+  .phone { position: relative; padding: 12px; border-radius: 46px; background: #0a0909; box-shadow: 0 30px 60px -30px rgba(0,0,0,.6), inset 0 0 0 2px #2c2824; }
+  .phone img { display: block; width: 100%; border-radius: 34px; }
+  .phone::before { content: ""; position: absolute; top: 20px; left: 50%; width: 92px; height: 24px; margin-left: -46px; border-radius: 14px; background: #0a0909; z-index: 1; }
+  .cap { margin-top: 18px; font: 800 17px var(--sans); letter-spacing: .14em; text-transform: uppercase; color: var(--muted-d); }
+  .dark .cap { color: var(--muted); }
+  .cap b { color: var(--red); margin-right: 8px; }
+
+  /* lists */
+  .ticks { list-style: none; margin: 0; padding: 0; display: grid; gap: 18px; }
+  .ticks li { position: relative; padding-left: 40px; font-size: 26px; line-height: 1.4; }
+  .ticks li::before { content: ""; position: absolute; left: 0; top: 10px; width: 18px; height: 18px; border-radius: 50%; background: var(--red); box-shadow: inset 0 0 0 5px var(--bone); border: 2px solid var(--red); }
+  .dark .ticks li::before { box-shadow: inset 0 0 0 5px var(--ink); }
+  .note { margin-top: 28px; padding: 18px 22px; border-radius: 16px; background: rgba(210,59,42,.1); color: var(--ink); font-size: 21px; }
+  .dark .note { background: rgba(239,232,220,.07); color: var(--bone-2); }
+  .note b { color: var(--red); }
+
+  /* ---------- 1. cover ---------- */
+  .cover { display: flex; flex-direction: column; justify-content: space-between; }
+  .cover__brand { display: flex; align-items: center; gap: 18px; font: 900 34px/1 var(--display); letter-spacing: .14em; }
+  .cover__brand small { display: block; font: 700 13px var(--sans); letter-spacing: .34em; color: var(--muted); margin-top: 6px; }
+  .cover__brand .pole-mark { width: 16px; height: 44px; border-radius: 8px; color: var(--bone-3); }
+  /* the striped wordmark is a PNG: background-clip text and SVG patterns both misprint in Chromium's PDF output */
+  .cover__word { display: block; height: 580px; width: auto; margin-left: -4px; }
+  .cover__row { display: flex; align-items: flex-end; justify-content: space-between; gap: 40px; }
+  .cover__title { font: 900 86px/.9 var(--display); text-transform: uppercase; }
+  .cover__title em { display: block; font: italic 400 1.02em/1 var(--serif); text-transform: none; color: var(--red); }
+  .cover__meta { text-align: right; font: 700 20px/1.6 var(--sans); color: var(--muted); }
+  .cover__meta b { color: var(--bone); font-size: 26px; }
+
+  /* ---------- grids ---------- */
+  .cards4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 26px; margin-top: 72px; }
+  .card { display: flex; flex-direction: column; min-height: 400px; padding: 40px 34px 38px; border-radius: 26px; background: var(--paper); border: 1px solid rgba(15,14,13,.08); }
+  .card__n { font: italic 400 64px/1 var(--serif); color: var(--red); margin-bottom: 64px; }
+  .card h3 { font: 900 50px/.92 var(--display); text-transform: uppercase; margin-bottom: 16px; }
+  .card p { font-size: 23px; color: var(--muted-d); }
+  .tags { display: flex; gap: 12px; margin-top: 48px; }
+  .tag { padding: 12px 22px; border-radius: 999px; border: 2px solid var(--ink); font: 800 19px var(--sans); }
+  .tag--red { background: var(--red); border-color: var(--red); color: #fff; }
+
+  .flow { display: grid; grid-template-columns: repeat(5, 1fr); gap: 0; margin-top: 90px; position: relative; }
+  .flow::before { content: ""; position: absolute; left: 6%; right: 6%; top: 50px; height: 4px; background: repeating-linear-gradient(90deg, var(--red) 0 22px, var(--bone) 22px 30px, var(--blue) 30px 52px, var(--bone) 52px 60px); border-radius: 2px; }
+  .flow__step { position: relative; padding: 0 22px; text-align: center; }
+  .flow__dot { position: relative; z-index: 1; width: 104px; height: 104px; margin: 0 auto 34px; border-radius: 50%; display: grid; place-items: center; background: var(--bone); color: var(--ink); font: 900 52px/1 var(--display); box-shadow: 0 0 0 10px var(--ink); }
+  .flow__step:last-child .flow__dot { background: var(--red); color: #fff; }
+  .flow__step h3 { font: 900 40px/.95 var(--display); text-transform: uppercase; margin-bottom: 14px; }
+  .flow__step p { font-size: 21px; color: var(--muted); }
+  .band { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; margin-top: 96px; }
+  .band div { padding: 26px 30px; border-radius: 20px; background: var(--ink-2); border: 1px solid rgba(239,232,220,.12); font-size: 22px; color: var(--muted); }
+  .band b { display: block; margin-bottom: 6px; font: 800 18px var(--sans); letter-spacing: .14em; text-transform: uppercase; color: var(--red); }
+
+  .three { display: grid; grid-template-columns: repeat(3, 1fr); gap: 30px; margin-top: 56px; }
+  .split { display: grid; grid-template-columns: 1.35fr 1fr; gap: 72px; align-items: center; margin-top: 46px; }
+  .split--rev { grid-template-columns: 1fr 1.35fr; }
+  .cat { display: grid; grid-template-columns: 1fr 400px; gap: 36px; align-items: center; margin-top: 48px; }
+  .cat .browser img { height: 600px; object-fit: cover; object-position: top; }
+  .cat .note { margin-top: 6px; font-size: 19px; }
+  .stats { display: grid; gap: 14px; }
+  .stat { display: flex; align-items: center; gap: 20px; padding: 18px 24px; border-radius: 20px; background: var(--ink-2); border: 1px solid rgba(239,232,220,.12); }
+  .stat b { flex: none; min-width: 64px; font: 900 56px/1 var(--display); color: var(--bone); }
+  .stat span { font-size: 19px; line-height: 1.35; color: var(--muted); }
+  .duo { position: relative; height: 640px; }
+  .duo .browser { width: 860px; margin-top: 20px; }
+  .duo .phone { position: absolute; right: 0; top: 40px; width: 272px; }
+  .phones { display: flex; gap: 36px; align-items: flex-start; }
+  .phones figure { margin: 0; width: 300px; }
+  .phones--4 figure { width: 318px; }
+
+  .tiles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; margin-top: 56px; }
+  .tile { padding: 32px 30px; border-radius: 24px; background: var(--ink-2); border: 1px solid rgba(239,232,220,.12); }
+  .tile b { display: block; font: 900 76px/.9 var(--display); color: var(--bone); }
+  .tile b small { font-size: .5em; color: var(--red); margin-left: 6px; }
+  .tile h3 { margin: 14px 0 8px; font: 800 20px var(--sans); letter-spacing: .14em; text-transform: uppercase; color: var(--red); }
+  .tile p { font-size: 21px; color: var(--muted); }
+
+  .check { list-style: none; margin: 60px 0 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 24px 40px; }
+  .check li { display: flex; gap: 24px; align-items: flex-start; padding: 32px 32px; border-radius: 22px; background: var(--paper); border: 1px solid rgba(15,14,13,.08); }
+  .check i { flex: none; width: 40px; height: 40px; border-radius: 12px; border: 3px solid var(--ink); margin-top: 2px; }
+  .check b { display: block; font: 900 34px/1 var(--display); text-transform: uppercase; margin-bottom: 6px; }
+  .check span { font-size: 21px; color: var(--muted-d); }
+
+  .end { display: grid; grid-template-columns: 1.4fr 1fr; gap: 80px; align-items: center; height: 100%; }
+  .end__title { font: 900 210px/.84 var(--display); text-transform: uppercase; }
+  .end__title em { display: block; font: italic 400 1em/1 var(--serif); text-transform: none; color: var(--red); }
+  .qr { padding: 40px; border-radius: 32px; background: var(--bone); color: var(--ink); text-align: center; }
+  .qr img { width: 100%; display: block; }
+  .qr p { margin-top: 24px; font: 800 26px var(--sans); }
+  .qr small { display: block; margin-top: 6px; font-size: 18px; color: var(--muted-d); }
+</style>
+</head>
+<body>
+
+<!-- 1 · Cover -->
+<section class="slide dark cover">
+  <div class="cover__brand"><span class="pole-mark"></span><div>PRIVÉ<small>HAIR STUDIO</small></div></div>
+  <img class="cover__word" src="img/word.png" alt="PRIVÉ" />
+  <div class="cover__row">
+    <h1 class="cover__title">Faqja e re<em>e internetit</em></h1>
+    <p class="cover__meta"><b>ariongj.github.io/barber</b><br />Prezantim · Dhjetor 2026</p>
+  </div>
+</section>
+
+<!-- 2 · What it brings -->
+<section class="slide">
+  <p class="kicker"><b>01</b>Përmbledhje</p>
+  <h2 class="title">Një faqe që <em>punon</em> për studion</h2>
+  <p class="lead">Faqja e re e paraqet Privé-në si studio moderne dhe e çon klientin nga “po shikoj” te “rezervova” në pak hapa.</p>
+  <div class="cards4">
+    <div class="card"><p class="card__n">i</p><h3>Paraqitje profesionale</h3><p>Dizajn unik me ngjyrat e shtyllës së berberit, në shqip dhe anglisht.</p></div>
+    <div class="card"><p class="card__n">ii</p><h3>Klienti mëson stilet</h3><p>Katalog me 18 prerje dhe udhëzues: si ta kërkosh, kujt i shkon, si rregullohet.</p></div>
+    <div class="card"><p class="card__n">iii</p><h3>Ndërto prerjen</h3><p>Fade Lab: zgjedh fade-in, gjatësinë dhe mjekrën, dhe sheh çmimin menjëherë.</p></div>
+    <div class="card"><p class="card__n">iv</p><h3>Rezervim i shpejtë</h3><p>Faqe e veçantë rezervimi për telefon. Kërkesa vjen e shkruar gati në Instagram ose WhatsApp.</p></div>
+  </div>
+  <div class="tags"><span class="tag tag--red">Shqip + English</span><span class="tag">Për telefon dhe kompjuter</span><span class="tag">Pa pritje</span></div>
+  <div class="foot"><span class="foot__brand"><span class="pole-mark"></span>Privé Hair Studio · Prezantimi i faqes</span><span>02</span></div>
+</section>
+
+<!-- 3 · Customer journey -->
+<section class="slide dark">
+  <p class="kicker"><b>02</b>Rrugëtimi i klientit</p>
+  <h2 class="title">Nga shikimi te <em>termini</em></h2>
+  <div class="flow">
+    <div class="flow__step"><div class="flow__dot">1</div><h3>Hyn në faqe</h3><p>E zeza ngrihet dhe shfaqen ngjyrat e berberit.</p></div>
+    <div class="flow__step"><div class="flow__dot">2</div><h3>Zbulon stilet</h3><p>Katalogu lëviz vetë dhe filtrohet sipas grupit.</p></div>
+    <div class="flow__step"><div class="flow__dot">3</div><h3>Ndërton prerjen</h3><p>Fade Lab me foto dhe çmim të menjëhershëm.</p></div>
+    <div class="flow__step"><div class="flow__dot">4</div><h3>Rezervon</h3><p>Shërbimi vjen i zgjedhur; zgjedh ditën dhe orën.</p></div>
+    <div class="flow__step"><div class="flow__dot">✓</div><h3>Konfirmohet</h3><p>Kërkesa arrin në Instagram ose WhatsApp me numër.</p></div>
+  </div>
+  <div class="band">
+    <div><b>Çdo “Rezervo”</b>Të gjithë butonat e rezervimit çojnë te e njëjta faqe e shpejtë.</div>
+    <div><b>Zgjedhja vjen gati</b>Shërbimi, stili ose prerja nga Fade Lab janë të mbushura paraprakisht.</div>
+    <div><b>Pa llogari</b>Pa regjistrim dhe pa aplikacion: vetëm emri dhe telefoni.</div>
+  </div>
+  <div class="foot"><span class="foot__brand"><span class="pole-mark"></span>Privé Hair Studio · Prezantimi i faqes</span><span>03</span></div>
+</section>
+
+<!-- 4 · Opening -->
+<section class="slide">
+  <p class="kicker"><b>03</b>Hyrja</p>
+  <h2 class="title">E zeza ngrihet, <em>dalin ngjyrat</em></h2>
+  <div class="three">
+    <figure style="margin:0"><div class="browser"><div class="browser__bar"><i></i><i></i><i></i><span>ariongj.github.io/barber</span></div><img src="img/curtain-1.jpg" alt="" /></div><p class="cap"><b>1</b>Fillimi në të zezë</p></figure>
+    <figure style="margin:0"><div class="browser"><div class="browser__bar"><i></i><i></i><i></i><span>ariongj.github.io/barber</span></div><img src="img/curtain-2.jpg" alt="" /></div><p class="cap"><b>2</b>Panelet ngrihen</p></figure>
+    <figure style="margin:0"><div class="browser"><div class="browser__bar"><i></i><i></i><i></i><span>ariongj.github.io/barber</span></div><img src="img/d-hero.jpg" alt="" /></div><p class="cap"><b>3</b>Ngjyrat e berberit</p></figure>
+  </div>
+  <p class="lead" style="max-width:1500px">Faqja hapet në të zezë me titullin <b>“Prerje e pastër. Pa pritje.”</b> Pas një sekonde e zeza ngrihet në gjashtë shirita me buzë kuq-bardhë-blu dhe shfaqet logoja PRIVÉ me vija si shtylla e berberit. Kush ka fikur animacionet në telefon e sheh faqen direkt në ngjyra.</p>
+  <div class="foot"><span class="foot__brand"><span class="pole-mark"></span>Privé Hair Studio · Prezantimi i faqes</span><span>04</span></div>
+</section>
+
+<!-- 5 · Fade Lab -->
+<section class="slide dark">
+  <p class="kicker"><b>04</b>Fade Lab</p>
+  <h2 class="title">Ndërto <em>prerjen tënde</em></h2>
+  <div class="split">
+    <div class="browser"><div class="browser__bar"><i></i><i></i><i></i><span>ariongj.github.io/barber/#lab</span></div><img src="img/d-lab.jpg" alt="" /></div>
+    <div>
+      <ul class="ticks">
+        <li>Fade-i: klasike, taper, low, mid, high, skin</li>
+        <li>Gjatësia sipër me rrëshqitës, 0–80 mm</li>
+        <li>Mjekra: pa, stubble, e shkurtër, e plotë</li>
+        <li>Shtesa: konturim, vijë anësore, peshqir i nxehtë, maskë</li>
+        <li>Çmimi dhe koha llogariten në çast</li>
+        <li>“Rezervo këtë prerje” e çon direkt te rezervimi</li>
+      </ul>
+      <p class="note">Në faqen live, skena tregon <b>foto reale</b> të fade-it dhe të mjekrës së zgjedhur, dhe ndërrohen menjëherë.</p>
+    </div>
+  </div>
+  <div class="foot"><span class="foot__brand"><span class="pole-mark"></span>Privé Hair Studio · Prezantimi i faqes</span><span>05</span></div>
+</section>
+
+<!-- 6 · Catalogue -->
+<section class="slide dark">
+  <p class="kicker"><b>05</b>Katalogu i stileve</p>
+  <h2 class="title">18 stile, <em>gjithmonë në lëvizje</em></h2>
+  <div class="cat">
+    <div class="browser"><div class="browser__bar"><i></i><i></i><i></i><span>ariongj.github.io/barber/#lookbook</span></div><img src="img/d-catalog.jpg" alt="" /></div>
+    <div class="stats">
+      <div class="stat"><b>18</b><span>stile me foto reale</span></div>
+      <div class="stat"><b>5</b><span>grupe: Fade &amp; taper, Klasike, Të shkurtra, Të gjata, Mjekër</span></div>
+      <div class="stat"><b>∞</b><span>kartat lëvizin pa ndalim; ndalen kur kalon miun, tërhiqen me gisht</span></div>
+      <div class="stat"><b>1 klik</b><span>hap udhëzuesin e plotë të stilit</span></div>
+      <p class="note">Në këto pamje fotot zëvendësohen nga panelet me vija. Në faqen live <b>çdo kartë ka foto reale</b>.</p>
+    </div>
+  </div>
+  <div class="foot"><span class="foot__brand"><span class="pole-mark"></span>Privé Hair Studio · Prezantimi i faqes</span><span>06</span></div>
+</section>
+
+<!-- 7 · Style guide -->
+<section class="slide">
+  <p class="kicker"><b>06</b>Udhëzuesi i stilit</p>
+  <h2 class="title">Çdo prerje, <em>e shpjeguar</em></h2>
+  <div class="split" style="grid-template-columns: 1.7fr 1fr; gap: 72px; align-items: center; margin-top: 36px;">
+    <div class="duo">
+      <div class="browser"><div class="browser__bar"><i></i><i></i><i></i><span>ariongj.github.io/barber/#lookbook</span></div><img src="img/d-guide.jpg" alt="" /></div>
+      <div class="phone"><img src="img/m-guide.jpg" alt="" /></div>
+    </div>
+    <div>
+      <ul class="ticks">
+        <li><b>Çfarë është</b> stili, me dy fjali</li>
+        <li><b>Si ta kërkosh te berberi</b>, p.sh. “Low fade, #0.5 poshtë deri në #2–#3”</li>
+        <li><b>I përshtatet</b>: forma e fytyrës dhe lloji i flokëve</li>
+        <li><b>Si rregullohet</b>: produkti dhe mënyra</li>
+        <li><b>Sa shpesh</b> rifreskohet, koha dhe çmimi</li>
+      </ul>
+      <p class="note">Butonat <b>Rezervo këtë stil</b> dhe <b>Provoje në Fade Lab</b>.</p>
+    </div>
+  </div>
+  <div class="foot"><span class="foot__brand"><span class="pole-mark"></span>Privé Hair Studio · Prezantimi i faqes</span><span>07</span></div>
+</section>
+
+<!-- 8 · Prices -->
+<section class="slide dark">
+  <p class="kicker"><b>07</b>Çmimet</p>
+  <h2 class="title">Menuja <em>e plotë</em></h2>
+  <div class="split">
+    <div class="browser"><div class="browser__bar"><i></i><i></i><i></i><span>ariongj.github.io/barber/#menu</span></div><img src="img/d-menu.jpg" alt="" /></div>
+    <div>
+      <ul class="ticks">
+        <li>Shërbimet sipas kategorive: Flokët, Mjekra, Paketat</li>
+        <li>Kohëzgjatja dhe çmimi për secilin</li>
+        <li>Një klik në rresht hap rezervimin me atë shërbim</li>
+        <li><b>Fade 101</b>: udhëzues vizual që tregon ku fillon low, mid, high dhe skin fade</li>
+      </ul>
+      <p class="note">Çmimet aktuale janë <b>shembull</b>. Zëvendësohen me çmimet reale të studios.</p>
+    </div>
+  </div>
+  <div class="foot"><span class="foot__brand"><span class="pole-mark"></span>Privé Hair Studio · Prezantimi i faqes</span><span>08</span></div>
+</section>
+
+<!-- 9 · Booking -->
+<section class="slide">
+  <p class="kicker"><b>08</b>Rezervimi</p>
+  <h2 class="title">Termin për <em>30 sekonda</em></h2>
+  <div class="split split--rev" style="grid-template-columns: 1.55fr 1fr; gap: 64px; margin-top: 40px;">
+    <div class="phones">
+      <figure><div class="phone"><img src="img/b-1.jpg" alt="" /></div><p class="cap"><b>1</b>Shërbimi i zgjedhur</p></figure>
+      <figure><div class="phone"><img src="img/b-2.jpg" alt="" /></div><p class="cap"><b>2</b>Dita, ora, emri</p></figure>
+      <figure><div class="phone"><img src="img/b-3.jpg" alt="" /></div><p class="cap"><b>3</b>Kërkesa u dërgua</p></figure>
+    </div>
+    <div>
+      <ul class="ticks">
+        <li>Faqe më vete (<b>book.html</b>), e lehtë dhe e shpejtë</li>
+        <li>Shërbimi vjen i zgjedhur nga çmimet, katalogu ose Fade Lab</li>
+        <li>Çdo zgjedhje të çon te hapi tjetër; oraret ndjekin orarin e punës</li>
+        <li>Shiriti poshtë tregon gjithmonë zgjedhjen dhe butonin “Dërgo”</li>
+        <li>Mesazhi shkon në Instagram, ose në WhatsApp kur shtohet numri, me numër kërkese</li>
+      </ul>
+    </div>
+  </div>
+  <div class="foot"><span class="foot__brand"><span class="pole-mark"></span>Privé Hair Studio · Prezantimi i faqes</span><span>09</span></div>
+</section>
+
+<!-- 10 · Visit -->
+<section class="slide dark">
+  <p class="kicker"><b>09</b>Orari &amp; lokacioni</p>
+  <h2 class="title">Hapur apo <em>mbyllur?</em></h2>
+  <div class="split">
+    <div class="browser"><div class="browser__bar"><i></i><i></i><i></i><span>ariongj.github.io/barber/#visit</span></div><img src="img/d-visit.jpg" alt="" /></div>
+    <div>
+      <ul class="ticks">
+        <li>Orari i çdo dite në një orë 24-orëshe</li>
+        <li>“Hapur tani” ose “Mbyllur” në kohë reale, sipas orës së Kosovës</li>
+        <li>Statusi shfaqet edhe lart në menu</li>
+        <li>Harta e Google dhe udhëzimet shfaqen sapo të shtohet adresa</li>
+        <li>Kontakti: Instagram, telefon dhe WhatsApp</li>
+      </ul>
+    </div>
+  </div>
+  <div class="foot"><span class="foot__brand"><span class="pole-mark"></span>Privé Hair Studio · Prezantimi i faqes</span><span>10</span></div>
+</section>
+
+<!-- 11 · Mobile -->
+<section class="slide">
+  <p class="kicker"><b>10</b>Në telefon</p>
+  <h2 class="title">E ndërtuar për <em>telefonin</em></h2>
+  <div class="phones phones--4" style="margin-top:48px; gap:40px">
+    <figure><div class="phone"><img src="img/m-hero.jpg" alt="" /></div><p class="cap">Hyrja</p></figure>
+    <figure><div class="phone"><img src="img/m-catalog.jpg" alt="" /></div><p class="cap">Katalogu</p></figure>
+    <figure><div class="phone"><img src="img/m-lab.jpg" alt="" /></div><p class="cap">Fade Lab</p></figure>
+    <figure><div class="phone"><img src="img/m-menu.jpg" alt="" /></div><p class="cap">Çmimet</p></figure>
+    <div style="align-self:center">
+      <ul class="ticks">
+        <li>E testuar në ekrane 360, 390 dhe 430 px</li>
+        <li>“Rezervo termin” qëndron gjithmonë poshtë ekranit</li>
+        <li>Kartat tërhiqen me gisht</li>
+        <li>Udhëzuesi hapet nga poshtë, si në aplikacione</li>
+      </ul>
+    </div>
+  </div>
+  <div class="foot"><span class="foot__brand"><span class="pole-mark"></span>Privé Hair Studio · Prezantimi i faqes</span><span>11</span></div>
+</section>
+
+<!-- 12 · Technical quality -->
+<section class="slide dark">
+  <p class="kicker"><b>11</b>Cilësia teknike</p>
+  <h2 class="title">E shpejtë, <em>e pastër</em>, e lehtë për t’u ndryshuar</h2>
+  <div class="tiles">
+    <div class="tile"><b>2<small>gjuhë</small></b><h3>Shqip &amp; English</h3><p>Ndërrimi me një klik; gjuha mbahet mend.</p></div>
+    <div class="tile"><b>0<small>biblioteka</small></b><h3>Kod i pastër</h3><p>Pa varësi të jashtme; ngarkohet shpejt.</p></div>
+    <div class="tile"><b>60<small>fps</small></b><h3>Animacione të lehta</h3><p>Të optimizuara për telefon; ndalen kur nuk shihen.</p></div>
+    <div class="tile"><b>SEO</b><h3>Gati për Google</h3><p>Të dhëna të strukturuara (HairSalon) dhe pamje për ndarje në rrjete sociale.</p></div>
+    <div class="tile"><b>A11Y</b><h3>Qasshmëri</h3><p>Navigim me tastierë; respekton cilësimin “pa animacione”.</p></div>
+    <div class="tile"><b>1<small>skedar</small></b><h3>Gjithçka në config.js</h3><p>Çmimet, orari, kontakti dhe fotot ndryshohen pa prekur dizajnin.</p></div>
+  </div>
+  <div class="foot"><span class="foot__brand"><span class="pole-mark"></span>Privé Hair Studio · Prezantimi i faqes</span><span>12</span></div>
+</section>
+
+<!-- 13 · Next steps -->
+<section class="slide">
+  <p class="kicker"><b>12</b>Hapat e ardhshëm</p>
+  <h2 class="title">Para <em>lansimit</em></h2>
+  <ul class="check">
+    <li><i></i><div><b>Çmimet reale</b><span>Çmimet dhe kohëzgjatjet e çdo shërbimi.</span></div></li>
+    <li><i></i><div><b>Orari i punës</b><span>Oraret e sakta; rezervimi i ndjek automatikisht.</span></div></li>
+    <li><i></i><div><b>Telefon &amp; WhatsApp</b><span>Rezervimet shkojnë direkt në WhatsApp.</span></div></li>
+    <li><i></i><div><b>Adresa</b><span>Shfaqet harta e Google dhe udhëzimet.</span></div></li>
+    <li><i></i><div><b>Fotot e studios</b><span>Punët nga Instagram-i, në vend të fotove shembull.</span></div></li>
+    <li><i></i><div><b>Domeni</b><span>Lidhja me privehairstudio.org.</span></div></li>
+  </ul>
+  <p class="note" style="margin-top:40px; font-size:23px">Të gjitha këto shtohen në një skedar të vetëm, <b>js/config.js</b>. Faqja përditësohet menjëherë, pa ndryshuar dizajnin.</p>
+  <div class="foot"><span class="foot__brand"><span class="pole-mark"></span>Privé Hair Studio · Prezantimi i faqes</span><span>13</span></div>
+</section>
+
+<!-- 14 · Close -->
+<section class="slide dark">
+  <div class="end">
+    <div>
+      <h2 class="end__title">Karrigia<em>të pret.</em></h2>
+      <p class="lead" style="margin-top:40px">Faleminderit. Faqja është live dhe gati për të dhënat e fundit të studios.</p>
+    </div>
+    <div class="qr"><img src="img/qr.svg" alt="QR" /><p>ariongj.github.io/barber</p><small>Skano për ta hapur në telefon</small></div>
+  </div>
+</section>
+
+</body>
+</html>

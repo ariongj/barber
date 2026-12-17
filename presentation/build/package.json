@@ -1,0 +1,9 @@
+{
+  "name": "prive-presentation-build",
+  "private": true,
+  "description": "Screenshots and PDF rendering for the Privé website presentation",
+  "dependencies": {
+    "playwright-core": "^1.66.0",
+    "qrcode": "^1.5.4"
+  }
+}
