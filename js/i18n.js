@@ -150,7 +150,7 @@ window.I18N = {
       f101: { low: "Fillon mbi vesh", mid: "Fillon te tëmthat", high: "Fillon afër majës", skin: "Deri në lëkurë" },
       added: "Prerja u shtua te rezervimi",
       country: "Kosovë",
-      concept: "Faqe koncept · çmimet dhe orari janë shembull"
+      concept: "Faqe koncept · çmimet, orari dhe kontakti janë shembull"
     },
     en: {
       all: "All",
@@ -212,7 +212,7 @@ window.I18N = {
       f101: { low: "Starts above the ear", mid: "Starts at the temples", high: "Starts near the crown", skin: "Goes down to the skin" },
       added: "Cut added to your booking",
       country: "Kosovo",
-      concept: "Concept site · prices and hours are examples"
+      concept: "Concept site · prices, hours and contact are examples"
     }
   }
 };

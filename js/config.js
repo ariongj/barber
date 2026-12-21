@@ -8,16 +8,20 @@ window.PRIVE = {
   instagram: "privehairstudioks",
 
   // Concept mode: while the site is shown as a proposal, a small tag on the price list,
-  // the footer and the booking page says the prices and hours are examples.
-  // Set to false once the studio's real prices and hours are in.
+  // the footer and the booking page says the prices, hours and contact details are
+  // examples, and the address and phone are kept out of the data Google reads.
+  // Set to false once the studio's real details are in.
   concept: true,
 
   // Contact. Leave empty to hide. WhatsApp: digits only with country code, e.g. "38344123456".
-  phone: "",            // e.g. "+383 44 123 456"
-  whatsapp: "",         // e.g. "38344123456"
-  address: "",          // e.g. "Rr. Nëna Terezë 12"
-  city: "",             // e.g. "Prishtinë"
-  mapsQuery: "",        // optional: what Google Maps should search for (defaults to name + address + city)
+  // With a WhatsApp number, booking requests go to WhatsApp; without one, to Instagram.
+  // The phone and address below are demo values for the presentation: the phone number
+  // is a placeholder that rings nobody, and the map shows a central street in Prishtina.
+  phone: "+383 44 000 000",
+  whatsapp: "",
+  address: "Bulevardi Nëna Terezë",
+  city: "Prishtinë",
+  mapsQuery: "Bulevardi Nëna Terezë, Prishtinë",   // what Google Maps searches for (defaults to name + address + city)
 
   // Opening hours in the shop's local time. null = closed that day.
   timezone: "Europe/Belgrade",

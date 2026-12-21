@@ -61,6 +61,16 @@ async function photos(p, sel = "img", ms = 15000) {
   await wait(400);
 }
 const shot = (p, name, opts = {}) => p.screenshot({ path: path.join(IMG, `${name}.png`), ...opts });
+// the Google Maps embed in the visit section: wait for it to load and draw its tiles
+async function mapReady(p) {
+  const t0 = Date.now();
+  while (Date.now() - t0 < 15000) {
+    const f = p.frames().find((fr) => /google\.com\/maps\/embed/.test(fr.url()));
+    if (f) { await f.waitForLoadState("load").catch(() => {}); await wait(3500); return; }
+    await wait(250);
+  }
+  console.warn("map did not load");
+}
 
 async function shots(browser, base) {
   // ---------- desktop ----------
@@ -104,7 +114,7 @@ async function shots(browser, base) {
   await wait(500);
 
   await at(p, "#menu", 40); await shot(p, "d-menu");
-  await at(p, "#visit", 40); await shot(p, "d-visit");
+  await at(p, "#visit", 40); await mapReady(p); await shot(p, "d-visit");
   await ctx.close();
 
   // ---------- phone ----------

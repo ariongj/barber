@@ -1097,8 +1097,8 @@
       })),
       makesOffer: C.services.map((s) => ({ "@type": "Offer", price: s.price, priceCurrency: "EUR", itemOffered: { "@type": "Service", name: s.sq } }))
     };
-    if (C.phone) data.telephone = C.phone;
-    if (place) data.address = { "@type": "PostalAddress", streetAddress: C.address, addressLocality: C.city, addressCountry: "XK" };
+    if (C.phone && !C.concept) data.telephone = C.phone;
+    if (place && !C.concept) data.address = { "@type": "PostalAddress", streetAddress: C.address, addressLocality: C.city, addressCountry: "XK" };
     const el = document.createElement("script");
     el.type = "application/ld+json";
     el.textContent = JSON.stringify(data);

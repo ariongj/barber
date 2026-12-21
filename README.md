@@ -23,7 +23,7 @@ Everything about the shop is in **`js/config.js`**:
 
 | Field | What it does |
 | --- | --- |
-| `concept` | `true` while the site is shown as a proposal: a small tag on the price list, footer and booking page says prices and hours are examples. Set to `false` when the real details are in |
+| `concept` | `true` while the site is shown as a proposal: a small tag on the price list, footer and booking page says prices, hours and contact details are examples, and the address and phone stay out of the data Google reads. Set to `false` when the real details are in |
 | `phone`, `whatsapp` | Show call/WhatsApp buttons. With `whatsapp` set, bookings go to WhatsApp |
 | `address`, `city` | Show the address and directions link, and embed Google Maps |
 | `hours` | Opening hours per day (`null` = closed). Drives the open badge, the dial and the booking slots |
