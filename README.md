@@ -39,7 +39,9 @@ Empty fields are hidden automatically. Page text lives in `index.html` (Albanian
 
 ## Photo credits
 
-The Fade Lab and the style catalogue use free stock photos as illustrative examples, each credited on the page: photos on [Unsplash](https://unsplash.com/license) (Unsplash License) and on Wikimedia Commons ([Fade Hair Cut](https://commons.wikimedia.org/wiki/File:Fade_Hair_Cut.jpg) by Truth678, CC BY-SA 4.0; [Hi-top fade](https://commons.wikimedia.org/wiki/File:Hi-top_fade.jpg) by Paul Uzzo). The full list with links is in `js/config.js`. Swap them for the studio's own work there (`lab.photos` and each look's `photo`).
+The photos are stored in the repository (`assets/img/stock/`), so the site doesn't depend on another site staying reachable. They are freely licensed photos from Wikimedia Commons, used as examples and credited on each card; authors and licenses are listed in `assets/img/stock/credits.json` (for example [Fade Hair Cut](https://commons.wikimedia.org/wiki/File:Fade_Hair_Cut.jpg) by Truth678, CC BY-SA 4.0). Styles without a photo show their name on the striped panel. For the real site, replace them with the studio's own work in `js/config.js` (`lab.photos` and each look's `photo`).
+
+The site used to hotlink Unsplash photos. Unsplash now answers those links with a bot check instead of the image, so browsers can't show them; that's why they were replaced.
 
 ## Files
 

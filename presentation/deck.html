@@ -2,7 +2,7 @@
 <html lang="sq">
 <head>
 <meta charset="utf-8" />
-<title>Privé Hair Studio · Prezantimi i faqes</title>
+<title>Privé Hair Studio · Propozimi i faqes</title>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800;900&family=Instrument+Serif:ital@0;1&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
@@ -120,13 +120,18 @@
   .tile b small { font-size: .5em; color: var(--red); margin-left: 6px; }
   .tile h3 { margin: 14px 0 8px; font: 800 20px var(--sans); letter-spacing: .14em; text-transform: uppercase; color: var(--red); }
   .tile p { font-size: 21px; color: var(--muted); }
+  .tiles--tall { margin-top: 64px; gap: 26px; }
+  .tiles--tall .tile { min-height: 300px; padding: 40px 36px; }
+  .tiles--tall .tile b { font-size: 92px; margin-bottom: 26px; }
+  .tiles--tall .tile p { font-size: 23px; }
 
-  .check { list-style: none; margin: 60px 0 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 24px 40px; }
-  .check li { display: flex; gap: 24px; align-items: flex-start; padding: 32px 32px; border-radius: 22px; background: var(--paper); border: 1px solid rgba(15,14,13,.08); }
-  .check i { flex: none; width: 40px; height: 40px; border-radius: 12px; border: 3px solid var(--ink); margin-top: 2px; }
-  .check b { display: block; font: 900 34px/1 var(--display); text-transform: uppercase; margin-bottom: 6px; }
-  .check span { font-size: 21px; color: var(--muted-d); }
 
+  .steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; margin-top: 64px; }
+  .step { position: relative; padding: 36px 32px 34px; min-height: 330px; border-radius: 26px; background: var(--paper); border: 1px solid rgba(15,14,13,.08); }
+  .step span { display: grid; place-items: center; width: 72px; height: 72px; margin-bottom: 40px; border-radius: 50%; background: var(--ink); color: var(--bone); font: 900 38px/1 var(--display); }
+  .step:last-child span { background: var(--red); color: #fff; }
+  .step h3 { font: 900 44px/.95 var(--display); text-transform: uppercase; margin-bottom: 14px; }
+  .step p { font-size: 22px; color: var(--muted-d); }
   .end { display: grid; grid-template-columns: 1.4fr 1fr; gap: 80px; align-items: center; height: 100%; }
   .end__title { font: 900 210px/.84 var(--display); text-transform: uppercase; }
   .end__title em { display: block; font: italic 400 1em/1 var(--serif); text-transform: none; color: var(--red); }
@@ -144,7 +149,7 @@
   <img class="cover__word" src="img/word.png" alt="PRIVÉ" />
   <div class="cover__row">
     <h1 class="cover__title">Faqja e re<em>e internetit</em></h1>
-    <p class="cover__meta"><b>ariongj.github.io/barber</b><br />Prezantim · Dhjetor 2026</p>
+    <p class="cover__meta"><b>ariongj.github.io/barber</b><br />Propozim koncepti · Dhjetor 2026</p>
   </div>
 </section>
 
@@ -210,7 +215,7 @@
         <li>Çmimi dhe koha llogariten në çast</li>
         <li>“Rezervo këtë prerje” e çon direkt te rezervimi</li>
       </ul>
-      <p class="note">Në faqen live, skena tregon <b>foto reale</b> të fade-it dhe të mjekrës së zgjedhur, dhe ndërrohen menjëherë.</p>
+      <p class="note">Me fotot e punëve të studios, skena tregon <b>foto reale</b> të fade-it dhe të mjekrës së zgjedhur, dhe ndërrohen menjëherë.</p>
     </div>
   </div>
   <div class="foot"><span class="foot__brand"><span class="pole-mark"></span>Privé Hair Studio · Prezantimi i faqes</span><span>05</span></div>
@@ -223,11 +228,11 @@
   <div class="cat">
     <div class="browser"><div class="browser__bar"><i></i><i></i><i></i><span>ariongj.github.io/barber/#lookbook</span></div><img src="img/d-catalog.jpg" alt="" /></div>
     <div class="stats">
-      <div class="stat"><b>18</b><span>stile me foto reale</span></div>
+      <div class="stat"><b>18</b><span>stile, secili me udhëzues të plotë</span></div>
       <div class="stat"><b>5</b><span>grupe: Fade &amp; taper, Klasike, Të shkurtra, Të gjata, Mjekër</span></div>
       <div class="stat"><b>∞</b><span>kartat lëvizin pa ndalim; ndalen kur kalon miun, tërhiqen me gisht</span></div>
       <div class="stat"><b>1 klik</b><span>hap udhëzuesin e plotë të stilit</span></div>
-      <p class="note">Në këto pamje fotot zëvendësohen nga panelet me vija. Në faqen live <b>çdo kartë ka foto reale</b>.</p>
+      <p class="note">Kartat marrin <b>fotot e punëve të studios</b>. Në koncept, stilet pa foto tregojnë panelin me vija.</p>
     </div>
   </div>
   <div class="foot"><span class="foot__brand"><span class="pole-mark"></span>Privé Hair Studio · Prezantimi i faqes</span><span>06</span></div>
@@ -353,28 +358,41 @@
   <div class="foot"><span class="foot__brand"><span class="pole-mark"></span>Privé Hair Studio · Prezantimi i faqes</span><span>12</span></div>
 </section>
 
-<!-- 13 · Next steps -->
-<section class="slide">
-  <p class="kicker"><b>12</b>Hapat e ardhshëm</p>
-  <h2 class="title">Para <em>lansimit</em></h2>
-  <ul class="check">
-    <li><i></i><div><b>Çmimet reale</b><span>Çmimet dhe kohëzgjatjet e çdo shërbimi.</span></div></li>
-    <li><i></i><div><b>Orari i punës</b><span>Oraret e sakta; rezervimi i ndjek automatikisht.</span></div></li>
-    <li><i></i><div><b>Telefon &amp; WhatsApp</b><span>Rezervimet shkojnë direkt në WhatsApp.</span></div></li>
-    <li><i></i><div><b>Adresa</b><span>Shfaqet harta e Google dhe udhëzimet.</span></div></li>
-    <li><i></i><div><b>Fotot e studios</b><span>Punët nga Instagram-i, në vend të fotove shembull.</span></div></li>
-    <li><i></i><div><b>Domeni</b><span>Lidhja me privehairstudio.org.</span></div></li>
-  </ul>
-  <p class="note" style="margin-top:40px; font-size:23px">Të gjitha këto shtohen në një skedar të vetëm, <b>js/config.js</b>. Faqja përditësohet menjëherë, pa ndryshuar dizajnin.</p>
+<!-- 13 · What's included -->
+<section class="slide dark">
+  <p class="kicker"><b>12</b>Çfarë përfshihet</p>
+  <h2 class="title">Çfarë <em>merrni</em></h2>
+  <div class="tiles tiles--tall">
+    <div class="tile"><b>01</b><h3>Dizajni &amp; kodi</h3><p>E gjithë faqja që shihni: hyrja, Fade Lab, katalogu me udhëzues, çmimet, orari.</p></div>
+    <div class="tile"><b>02</b><h3>Faqja e rezervimit</h3><p>Rezervim për telefon që dërgon kërkesën në Instagram ose WhatsApp.</p></div>
+    <div class="tile"><b>03</b><h3>Shqip &amp; English</h3><p>Të dyja gjuhët, të përkthyera plotësisht.</p></div>
+    <div class="tile"><b>04</b><h3>Të dhënat e studios</h3><p>Vendosja e çmimeve, orarit, kontaktit, adresës dhe fotove tuaja.</p></div>
+    <div class="tile"><b>05</b><h3>Domeni</h3><p>Lidhja me privehairstudio.org. Hosting-u në GitHub Pages është pa pagesë mujore.</p></div>
+    <div class="tile"><b>06</b><h3>Gati për Google</h3><p>Titujt, përshkrimet, sitemap dhe pamja kur ndahet lidhja në rrjete sociale.</p></div>
+  </div>
   <div class="foot"><span class="foot__brand"><span class="pole-mark"></span>Privé Hair Studio · Prezantimi i faqes</span><span>13</span></div>
 </section>
 
-<!-- 14 · Close -->
+<!-- 14 · From concept to live -->
+<section class="slide">
+  <p class="kicker"><b>13</b>Hapat</p>
+  <h2 class="title">Nga koncepti te <em>faqja live</em></h2>
+  <div class="steps">
+    <div class="step"><span>1</span><h3>Miratoni konceptin</h3><p>Faqja është live; e provoni në telefon para se të vendosni.</p></div>
+    <div class="step"><span>2</span><h3>Na dërgoni të dhënat</h3><p>Çmimet, orari, numri i WhatsApp-it, adresa dhe fotot e punëve tuaja.</p></div>
+    <div class="step"><span>3</span><h3>I vendosim</h3><p>Të dhënat vendosen në një skedar të vetëm, pa prekur dizajnin.</p></div>
+    <div class="step"><span>✓</span><h3>Lansimi</h3><p>Hiqet shënimi “koncept”, lidhet domeni dhe rezervimet fillojnë.</p></div>
+  </div>
+  <p class="note" style="margin-top:56px; font-size:23px">Tani faqja është <b>koncept</b>: çmimet dhe orari janë shembull, dhe fotot janë shembuj me licencë të lirë. Me të dhënat dhe fotot tuaja bëhet faqja e studios.</p>
+  <div class="foot"><span class="foot__brand"><span class="pole-mark"></span>Privé Hair Studio · Prezantimi i faqes</span><span>14</span></div>
+</section>
+
+<!-- 15 · Close -->
 <section class="slide dark">
   <div class="end">
     <div>
       <h2 class="end__title">Karrigia<em>të pret.</em></h2>
-      <p class="lead" style="margin-top:40px">Faleminderit. Faqja është live dhe gati për të dhënat e fundit të studios.</p>
+      <p class="lead" style="margin-top:40px">Faleminderit. Skanoni kodin dhe provojeni vetë: zgjidhni një prerje dhe rezervoni një termin, në më pak se një minutë.</p>
     </div>
     <div class="qr"><img src="img/qr.svg" alt="QR" /><p>ariongj.github.io/barber</p><small>Skano për ta hapur në telefon</small></div>
   </div>

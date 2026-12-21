@@ -53,10 +53,10 @@ async function at(p, sel, off = 0) {
   }, [sel, off]);
   await wait(900);
 }
-// wait until the visible photos have finished loading (or failed and fallen back)
+// wait until the photos in view have finished loading (or failed and fallen back)
 async function photos(p, sel = "img", ms = 15000) {
   await p.waitForFunction((s) => [...document.querySelectorAll(s)]
-    .filter((i) => i.getBoundingClientRect().width > 0)
+    .filter((i) => { const r = i.getBoundingClientRect(); return r.width > 0 && r.right > 0 && r.left < innerWidth && r.bottom > 0 && r.top < innerHeight; })
     .every((i) => i.complete), sel, { timeout: ms }).catch(() => console.warn("photos still loading:", sel));
   await wait(400);
 }
@@ -96,7 +96,7 @@ async function shots(browser, base) {
   });
   await shot(p, "d-catalog", { clip });
 
-  await p.evaluate(() => document.querySelector('#looksRail .look[data-id="low"]:not([aria-hidden])').click());
+  await p.evaluate(() => document.querySelector('#looksRail .look[data-id="skin"]:not([aria-hidden])').click());
   await wait(900);
   await photos(p, "#sheet img");
   await shot(p, "d-guide");
@@ -117,10 +117,11 @@ async function shots(browser, base) {
   await shot(p, "m-hero");
   await settle(p);
   await at(p, "#looksFilters", -150); await photos(p, "#looksRail img"); await shot(p, "m-catalog");
+  await p.evaluate(() => document.querySelector("#labFade [data-fade=skin]").click());
   await at(p, "#lab", -100); await photos(p, "#lab img"); await shot(p, "m-lab");
   await at(p, "#menu", 0); await shot(p, "m-menu");
   await at(p, "#lookbook", 0);
-  await p.evaluate(() => document.querySelector('#looksRail .look[data-id="pomp"]:not([aria-hidden])').click());
+  await p.evaluate(() => document.querySelector('#looksRail .look[data-id="hitop"]:not([aria-hidden])').click());
   await wait(900); await photos(p, "#sheet img"); await shot(p, "m-guide");
   await ctx.close();
 
