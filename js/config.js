@@ -89,7 +89,7 @@ window.PRIVE = {
         low:   { src: "https://unsplash.com/photos/CCTCHXEsan8/download?w=1000", credit: "John Arano / Unsplash", href: "https://unsplash.com/photos/CCTCHXEsan8" },
         mid:   { src: "https://unsplash.com/photos/jzGDfI9GMS0/download?w=1000", credit: "Hair Spies / Unsplash", href: "https://unsplash.com/photos/jzGDfI9GMS0" },
         high:  { src: "https://unsplash.com/photos/FtYpeIRDzaw/download?w=1000", credit: "Hair Spies / Unsplash", href: "https://unsplash.com/photos/FtYpeIRDzaw" },
-        skin:  { src: "https://commons.wikimedia.org/wiki/Special:FilePath/Fade_Hair_Cut.jpg?width=1000", credit: "Truth678 / Wikimedia Commons, CC BY-SA 4.0", href: "https://commons.wikimedia.org/wiki/File:Fade_Hair_Cut.jpg" }
+        skin:  { src: "assets/img/stock/commons-Fade_Hair_Cut.jpg", credit: "Truth678 / Wikimedia Commons, CC BY-SA 4.0", href: "https://commons.wikimedia.org/wiki/File:Fade_Hair_Cut.jpg" }
       },
       beards: {
         stubble: "",
@@ -142,7 +142,7 @@ window.PRIVE = {
       sq: "Skin fade", en: "Skin fade",
       d: { sq: "Anët shkojnë deri në lëkurë, pastaj kalojnë butë në flokë. Kontrasti më i fortë që mund të kesh.",
            en: "The sides go down to bare skin, then blend smoothly into the hair. The strongest contrast you can get." },
-      photo: { src: "https://commons.wikimedia.org/wiki/Special:FilePath/Fade_Hair_Cut.jpg?width=1000", credit: "Truth678 / Wikimedia Commons, CC BY-SA 4.0", href: "https://commons.wikimedia.org/wiki/File:Fade_Hair_Cut.jpg" },
+      photo: { src: "assets/img/stock/commons-Fade_Hair_Cut.jpg", credit: "Truth678 / Wikimedia Commons, CC BY-SA 4.0", href: "https://commons.wikimedia.org/wiki/File:Fade_Hair_Cut.jpg" },
       ask:   { sq: "“Skin fade” (ose “bald fade”): anët deri në lëkurë me brisk ose shaver, pastaj kalim i butë. Thuaj edhe lartësinë: low, mid apo high.",
                en: "“Skin fade” (or “bald fade”): sides down to bare skin with a razor or foil shaver, then a smooth blend. Also name the height: low, mid or high." },
       suits: { sq: "Fytyrave ovale e katrore dhe flokëve të trasha; kontrasti nxjerr në pah konturet.",
@@ -175,7 +175,7 @@ window.PRIVE = {
       sq: "Hi-top fade", en: "Hi-top fade",
       d: { sq: "Anë të shkurtra dhe sipër flokë të gjata, të ngritura drejt e lart në formë kubi. Klasik i viteve '90.",
            en: "Short sides with a tall top stood straight up into a block. A '90s classic." },
-      photo: { src: "https://commons.wikimedia.org/wiki/Special:FilePath/Hi-top_fade.jpg?width=1000", credit: "Paul Uzzo / Wikimedia Commons", href: "https://commons.wikimedia.org/wiki/File:Hi-top_fade.jpg" },
+      photo: { src: "assets/img/stock/commons-Hi-top_fade.jpg", credit: "Paul Uzzo / Wikimedia Commons, CC BY-SA 3.0", href: "https://commons.wikimedia.org/wiki/File:Hi-top_fade.jpg" },
       ask:   { sq: "“Hi-top fade”: anët fade, sipër flokë të gjata të prera drejt lart në formë kubi me majë të sheshtë.",
                en: "“Hi-top fade”: faded sides with a tall top cut straight up into a flat-topped block." },
       suits: { sq: "Flokëve afro dhe shumë të dendura, që qëndrojnë vetë drejt.",
