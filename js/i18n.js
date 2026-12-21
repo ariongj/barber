@@ -5,6 +5,7 @@
  */
 window.I18N = {
   en: {
+    "meta.title": "Privé Hair Studio · Barber in Kosovo",
     "skip": "Skip to booking",
     "nav.menu": "Prices",
     "nav.looks": "Styles",
@@ -147,7 +148,9 @@ window.I18N = {
       f101Title: "Fade 101",
       f101Lead: "Emri i fade-it tregon ku fillon kalimi. Sa më lart, aq më i fortë kontrasti.",
       f101: { low: "Fillon mbi vesh", mid: "Fillon te tëmthat", high: "Fillon afër majës", skin: "Deri në lëkurë" },
-      added: "Prerja u shtua te rezervimi"
+      added: "Prerja u shtua te rezervimi",
+      country: "Kosovë",
+      concept: "Faqe koncept · çmimet dhe orari janë shembull"
     },
     en: {
       all: "All",
@@ -207,7 +210,9 @@ window.I18N = {
       f101Title: "Fade 101",
       f101Lead: "A fade's name tells you where the blend starts. The higher it starts, the stronger the contrast.",
       f101: { low: "Starts above the ear", mid: "Starts at the temples", high: "Starts near the crown", skin: "Goes down to the skin" },
-      added: "Cut added to your booking"
+      added: "Cut added to your booking",
+      country: "Kosovo",
+      concept: "Concept site · prices and hours are examples"
     }
   }
 };

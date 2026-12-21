@@ -92,6 +92,8 @@
       });
     });
     $$(".lang button").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.lang === lang)));
+    if (document.documentElement.dataset.sqTitle === undefined) document.documentElement.dataset.sqTitle = document.title;
+    document.title = lang === "sq" ? document.documentElement.dataset.sqTitle : EN["meta.title"];
     $$(".hero__title .line").forEach((l) => (l.innerHTML = `<span>${l.innerHTML}</span>`));
     renderAll();
   }
@@ -907,12 +909,12 @@
     const rows = [];
     rows.push(place
       ? row(ICON.pin, esc(place), `<a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(mapsQuery)}" target="_blank" rel="noopener">${esc(t("directions"))} ↗</a>`)
-      : row(ICON.pin, esc(C.city || "Kosovë"), `<span>${esc(t("addressSoon"))}</span>`));
+      : row(ICON.pin, esc(C.city || t("country")), `<span>${esc(t("addressSoon"))}</span>`));
     if (C.phone) rows.push(row(ICON.phone, esc(C.phone), `<a href="${telHref}">${esc(t("callUs"))}</a>`));
     if (waNumber) rows.push(row(ICON.wa, "WhatsApp", `<a href="https://wa.me/${waNumber}" target="_blank" rel="noopener">wa.me/${waNumber} ↗</a>`));
     rows.push(row(ICON.ig, "@" + esc(C.instagram), `<a href="${igUrl}" target="_blank" rel="noopener">Instagram ↗</a>`));
     $("#contactList").innerHTML = rows.join("");
-    $$(".js-city").forEach((el) => (el.textContent = C.city || "Kosovë"));
+    $$(".js-city").forEach((el) => (el.textContent = C.city || t("country")));
   }
 
   function renderMap() {
@@ -1116,6 +1118,7 @@
     renderMenu();
     renderDial();
     renderContact();
+    $$(".js-concept").forEach((el) => { el.hidden = !C.concept; el.textContent = t("concept"); });
   }
 
   /* ======================================================================

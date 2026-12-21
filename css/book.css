@@ -55,6 +55,13 @@ svg { display: block; width: 20px; height: 20px; fill: none; stroke: currentColo
 .intro { margin-bottom: 22px; }
 .intro h1 { font: 900 clamp(46px, 13vw, 72px)/.9 var(--display); text-transform: uppercase; margin-bottom: 10px; }
 .intro p { color: var(--muted); }
+.concept-tag {
+  display: inline-flex; align-items: center; gap: 8px; margin-top: 12px; padding: 6px 12px;
+  border: 1px dashed currentColor; border-radius: 999px;
+  font: 700 11px/1.3 var(--sans); letter-spacing: .12em; text-transform: uppercase;
+}
+.concept-tag::before { content: ""; flex: none; width: 6px; height: 6px; border-radius: 50%; background: #e6aa58; }
+.concept-tag[hidden] { display: none; }
 
 .step { padding: 20px 0; border-top: 1px solid var(--line); scroll-margin-top: 76px; }
 .step h2 { display: flex; align-items: center; gap: 10px; margin-bottom: 14px; font: 800 13px var(--sans); letter-spacing: .16em; text-transform: uppercase; }

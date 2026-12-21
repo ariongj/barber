@@ -23,6 +23,7 @@ Everything about the shop is in **`js/config.js`**:
 
 | Field | What it does |
 | --- | --- |
+| `concept` | `true` while the site is shown as a proposal: a small tag on the price list, footer and booking page says prices and hours are examples. Set to `false` when the real details are in |
 | `phone`, `whatsapp` | Show call/WhatsApp buttons. With `whatsapp` set, bookings go to WhatsApp |
 | `address`, `city` | Show the address and directions link, and embed Google Maps |
 | `hours` | Opening hours per day (`null` = closed). Drives the open badge, the dial and the booking slots |
@@ -45,12 +46,18 @@ The Fade Lab and the style catalogue use free stock photos as illustrative examp
 ```
 index.html        main page (Albanian text)
 book.html         booking page
+404.html          "page not found" page (GitHub Pages serves it for any missing path)
 css/styles.css    main page styling
 css/book.css      booking page styling
 js/config.js      shop details, prices, hours
 js/i18n.js        English text + runtime strings
 js/main.js        main page
 js/book.js        booking page
+assets/           favicon, app icons, share image, photos
+site.webmanifest  name and icons for "Add to Home Screen"
+robots.txt, sitemap.xml   for search engines
+presentation/     the PDF presentation's source and build script
+prezantimi.pdf    the presentation (Albanian)
 ```
 
 ## Presentation
@@ -61,4 +68,4 @@ An Albanian PDF presentation of the site is published at https://ariongj.github.
 
 Open the site through any static server, e.g. `python3 -m http.server`, then visit http://localhost:8000.
 
-**GitHub Pages:** in the repository go to Settings → Pages. Under "Build and deployment", choose "Deploy from a branch", pick the branch and the `/ (root)` folder, and save. The site appears at `https://ariongj.github.io/barber/` after a minute. `.nojekyll` is included so files are served as-is. If the site ends up on another address (for example a custom domain), update the `canonical` and `og:` URLs at the top of `index.html`.
+**GitHub Pages:** in the repository go to Settings → Pages. Under "Build and deployment", choose "Deploy from a branch", pick the branch and the `/ (root)` folder, and save. The site appears at `https://ariongj.github.io/barber/` after a minute. `.nojekyll` is included so files are served as-is. If the site ends up on another address (for example a custom domain), update the `canonical` and `og:` URLs at the top of `index.html` and `book.html`, the addresses in `robots.txt` and `sitemap.xml`, and the `/barber/` folder name in the small script at the top of `404.html`.

@@ -205,6 +205,7 @@
     renderDays();
     renderSlots();
     renderBar();
+    $$(".js-concept").forEach((el) => { el.hidden = !C.concept; el.textContent = t("concept"); });
   }
 
   /* ---------- language ---------- */

@@ -7,6 +7,11 @@ window.PRIVE = {
   name: "Privé Hair Studio",
   instagram: "privehairstudioks",
 
+  // Concept mode: while the site is shown as a proposal, a small tag on the price list,
+  // the footer and the booking page says the prices and hours are examples.
+  // Set to false once the studio's real prices and hours are in.
+  concept: true,
+
   // Contact. Leave empty to hide. WhatsApp: digits only with country code, e.g. "38344123456".
   phone: "",            // e.g. "+383 44 123 456"
   whatsapp: "",         // e.g. "38344123456"

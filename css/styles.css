@@ -567,6 +567,14 @@ section { position: relative; }
 .row:hover .row__book { background: var(--red); border-color: var(--red); color: #fff; transform: rotate(-45deg); }
 .tag { font: 800 10.5px/1 var(--sans); letter-spacing: .14em; padding: 6px 10px; border-radius: 999px; background: var(--red); color: #fff; }
 .menu__note { margin-top: 24px; font-size: 14px; color: var(--muted-dark); }
+.concept-tag {
+  display: inline-flex; align-items: center; gap: 8px; margin-top: 14px; padding: 6px 12px;
+  border: 1px dashed currentColor; border-radius: 999px; color: var(--muted-dark);
+  font: 700 11px/1.3 var(--sans); letter-spacing: .12em; text-transform: uppercase;
+}
+.concept-tag::before { content: ""; flex: none; width: 6px; height: 6px; border-radius: 50%; background: var(--amber); }
+.concept-tag[hidden] { display: none; }
+.footer .concept-tag { margin: 0; color: var(--muted); }
 
 /* ---------- Visit ---------- */
 .visit { background: var(--bone); color: var(--ink); }
