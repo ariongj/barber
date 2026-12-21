@@ -10,5 +10,54 @@
     "page": "https://commons.wikimedia.org/wiki/File:Hi-top_fade.jpg",
     "author": "Paul Uzzo",
     "license": "CC BY-SA 3.0"
+  },
+  {
+    "file": "commons-low-fade.jpg",
+    "slot": "low-fade",
+    "page": "https://commons.wikimedia.org/wiki/File:Mid-fade_07.jpg",
+    "author": "Classic Barbers",
+    "license": "CC0"
+  },
+  {
+    "file": "commons-mid-fade.jpg",
+    "slot": "mid-fade",
+    "page": "https://commons.wikimedia.org/wiki/File:Mid-fade_04.jpg",
+    "author": "Classic Barbers",
+    "license": "CC0"
+  },
+  {
+    "file": "commons-classic-taper.jpg",
+    "slot": "classic-taper",
+    "page": "https://commons.wikimedia.org/wiki/File:Barber_cutting_hair_with_comb._Back_view_of_man_in_barber_shop.jpg",
+    "author": "Nenad Stojkovic",
+    "license": "CC BY 2.0"
+  },
+  {
+    "file": "commons-crew-cut.jpg",
+    "slot": "crew-cut",
+    "page": "https://commons.wikimedia.org/wiki/File:Crew_Cut,_Semi_Short_Taper.jpg",
+    "author": "File:USMC-111030-M-AR635-254.jpg: The original uploader was Slick-o-bot at Wikipedia. derivative work: User:-MiltonPB-",
+    "license": "Public domain"
+  },
+  {
+    "file": "commons-long-hair.jpg",
+    "slot": "long-hair",
+    "page": "https://commons.wikimedia.org/wiki/File:Bearded_man_with_long_hair-3052641.jpg",
+    "author": "subhamshome28",
+    "license": "CC0"
+  },
+  {
+    "file": "commons-full-beard.jpg",
+    "slot": "full-beard",
+    "page": "https://commons.wikimedia.org/wiki/File:Photography-wallpaper-facial-hair-man-beard-chin-moustache-human-elder-portrait-1453095.jpg",
+    "author": "@nazanin",
+    "license": "CC0"
+  },
+  {
+    "file": "commons-hot-towel-shave.jpg",
+    "slot": "hot-towel-shave",
+    "page": "https://commons.wikimedia.org/wiki/File:Barbero-afeitado-clasico-compressor.jpg",
+    "author": "Josecalvo",
+    "license": "CC BY-SA 4.0"
   }
 ]
