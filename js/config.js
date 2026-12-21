@@ -84,16 +84,16 @@ window.PRIVE = {
     photos: {
       fades: {
         none:  "",
-        taper: "",
-        low:   "",
-        mid:   "",
+        taper: { src: "assets/img/stock/commons-classic-taper.jpg", credit: "Nenad Stojkovic / Wikimedia Commons, CC BY 2.0", href: "https://commons.wikimedia.org/wiki/File:Barber_cutting_hair_with_comb._Back_view_of_man_in_barber_shop.jpg" },
+        low:   { src: "assets/img/stock/commons-low-fade.jpg", credit: "Classic Barbers / Wikimedia Commons, CC0", href: "https://commons.wikimedia.org/wiki/File:Mid-fade_07.jpg" },
+        mid:   { src: "assets/img/stock/commons-mid-fade.jpg", credit: "Classic Barbers / Wikimedia Commons, CC0", href: "https://commons.wikimedia.org/wiki/File:Mid-fade_04.jpg" },
         high:  "",
         skin:  { src: "assets/img/stock/commons-Fade_Hair_Cut.jpg", credit: "Truth678 / Wikimedia Commons, CC BY-SA 4.0", href: "https://commons.wikimedia.org/wiki/File:Fade_Hair_Cut.jpg" }
       },
       beards: {
         stubble: "",
         short: "",
-        full:  ""
+        full:  { src: "assets/img/stock/commons-full-beard.jpg", credit: "@nazanin / Wikimedia Commons, CC0", href: "https://commons.wikimedia.org/wiki/File:Photography-wallpaper-facial-hair-man-beard-chin-moustache-human-elder-portrait-1453095.jpg" }
       }
     },
     extras: [
@@ -119,7 +119,7 @@ window.PRIVE = {
       sq: "Low fade", en: "Low fade",
       d: { sq: "Kalimi fillon shumë poshtë, pak mbi vesh dhe në zverk. I përmbajtur dhe i pastër, shkon me çdo stil sipër.",
            en: "The blend starts very low, just above the ear and at the nape. Subtle and clean, it works with any style on top." },
-      photo: "",
+      photo: { src: "assets/img/stock/commons-low-fade.jpg", credit: "Classic Barbers / Wikimedia Commons, CC0", href: "https://commons.wikimedia.org/wiki/File:Mid-fade_07.jpg" },
       ask:   { sq: "“Low fade, nga #0.5 poshtë deri në #2–#3, sipër me gërshërë.” Thuaj edhe si e do zverkun: të rrumbullakët apo katror.",
                en: "“Low fade, #0.5 at the bottom up to a #2–#3, scissors on top.” Say how you want the neckline: rounded or squared." },
       suits: { sq: "Fytyrave të gjata e të ngushta, sepse mban pak gjerësi anash. Zgjedhje e sigurt për punë.",
@@ -130,7 +130,7 @@ window.PRIVE = {
       sq: "Mid fade", en: "Mid fade",
       d: { sq: "Fillon në mes të anës, rreth tëmthave. Ekuilibri më i kërkuar mes të butës dhe të guximshmes.",
            en: "Starts halfway up the sides, around the temples. The most requested balance between subtle and bold." },
-      photo: "",
+      photo: { src: "assets/img/stock/commons-mid-fade.jpg", credit: "Classic Barbers / Wikimedia Commons, CC0", href: "https://commons.wikimedia.org/wiki/File:Mid-fade_04.jpg" },
       ask:   { sq: "“Mid fade te tëmthat, nga #1 deri në #3–#4.” Nëse s'je i sigurt për lartësinë, mid-i është zgjedhja e sigurt.",
                en: "“Mid fade to the temples, from a #1 up to a #3–#4.” If you're unsure about the height, mid is the safe default." },
       suits: { sq: "Pothuajse çdo forme fytyre dhe lloji flokësh: ekuilibri mes të butës dhe kontrastit.",
@@ -185,7 +185,7 @@ window.PRIVE = {
       sq: "Taper klasik", en: "Classic taper",
       d: { sq: "Shkurtim gradual vetëm te konturet: tëmthat dhe zverku. Më i butë se fade-i, ideal për zyrë.",
            en: "Gradual shortening only at the edges: temples and nape. Softer than a fade, ideal for the office." },
-      photo: "",
+      photo: { src: "assets/img/stock/commons-classic-taper.jpg", credit: "Nenad Stojkovic / Wikimedia Commons, CC BY 2.0", href: "https://commons.wikimedia.org/wiki/File:Barber_cutting_hair_with_comb._Back_view_of_man_in_barber_shop.jpg" },
       ask:   { sq: "“Taper”: shkurtim gradual vetëm te tëmthat dhe zverku, pa e çuar në lëkurë, që linjat të mbeten të buta.",
                en: "“Taper”: gradual shortening only at the temples and nape, not down to skin, so the lines stay soft." },
       suits: { sq: "Kujtdo që do pamje profesionale; rritet bukur dhe duket e rregullt edhe pas disa javësh.",
@@ -284,7 +284,7 @@ window.PRIVE = {
       sq: "Mjekër e plotë", en: "Full beard",
       d: { sq: "Formohet me makinë dhe gërshërë, me vijë të pastër në faqe dhe në qafë. E plotë, por kurrë e çrregullt.",
            en: "Shaped with clippers and scissors, with clean cheek and neck lines. Full, but never messy." },
-      photo: "",
+      photo: { src: "assets/img/stock/commons-full-beard.jpg", credit: "@nazanin / Wikimedia Commons, CC0", href: "https://commons.wikimedia.org/wiki/File:Photography-wallpaper-facial-hair-man-beard-chin-moustache-human-elder-portrait-1453095.jpg" },
       ask:   { sq: "“Formo mjekrën”: mbaj gjatësinë, pastro vijën e faqeve dhe vendos vijën e qafës rreth dy gishta mbi mollën e Adamit.",
                en: "“Shape the beard”: keep the length, clean the cheek line and set the neckline about two fingers above the Adam's apple." },
       suits: { sq: "Fytyrave të rrumbullakëta dhe ovale; mjekra i jep strukturë nofullës.",
@@ -306,7 +306,7 @@ window.PRIVE = {
       sq: "Rruajtje me peshqir", en: "Hot towel shave",
       d: { sq: "Peshqiri i nxehtë hap poret, pastaj rruajtje me brisk të drejtë dhe balsam. Lëkura më e butë që do ta ndjesh.",
            en: "A hot towel opens the pores, then a straight-razor shave and balm. The smoothest your skin will feel." },
-      photo: "",
+      photo: { src: "assets/img/stock/commons-hot-towel-shave.jpg", credit: "Josecalvo / Wikimedia Commons, CC BY-SA 4.0", href: "https://commons.wikimedia.org/wiki/File:Barbero-afeitado-clasico-compressor.jpg" },
       ask:   { sq: "“Rruajtje me peshqir të nxehtë”: thuaj nëse ke lëkurë të ndjeshme, që të zgjidhet brisku dhe kremi i duhur.",
                en: "“Hot towel shave”: mention sensitive skin so the barber picks the right blade and cream." },
       suits: { sq: "Kujtdo që do fytyrë krejt të pastër: para dasmave, fotove ose thjesht si përkujdesje.",
