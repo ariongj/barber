@@ -110,6 +110,10 @@ window.PRIVE = {
 
   // Style catalogue: grouped looks with a short explanation, how often they need a
   // touch-up, and the settings "Try it" loads into the Fade Lab.
+  // `fit` feeds the style finder: the face shapes (oval, round, square, long) and hair
+  // types (straight, wavy, curly, coily, thin) a style suits, the morning styling it
+  // needs (0 none, 1 about five minutes, 2 ten or more) and its character
+  // (classic, modern, bold). Styles without `fit` are left out of the finder.
   // `photo` is a path/URL or { src, credit, href }; without it the card shows the drawing.
   lookGroups: {
     fade:    { sq: "Fade & taper", en: "Fade & taper" },
@@ -120,6 +124,7 @@ window.PRIVE = {
   },
   looks: [
     { id: "low", group: "fade", fade: "low", top: 30, beard: "none", extras: [], weeks: 3,
+      fit: { face: ["long", "oval", "square"], hair: ["straight", "wavy", "curly", "coily"], effort: 1, vibe: "modern" },
       sq: "Low fade", en: "Low fade",
       d: { sq: "Kalimi fillon shumë poshtë, pak mbi vesh dhe në zverk. I përmbajtur dhe i pastër, shkon me çdo stil sipër.",
            en: "The blend starts very low, just above the ear and at the nape. Subtle and clean, it works with any style on top." },
@@ -131,6 +136,7 @@ window.PRIVE = {
       how:   { sq: "Pak krem ose argjilë mat sipër, me gishta. Dy minuta në mëngjes.",
                en: "A little cream or matte clay on top, worked in with your fingers. Two minutes in the morning." } },
     { id: "mid", group: "fade", fade: "mid", top: 35, beard: "none", extras: [], weeks: 3,
+      fit: { face: ["oval", "round", "square", "long"], hair: ["straight", "wavy", "curly", "coily"], effort: 1, vibe: "modern" },
       sq: "Mid fade", en: "Mid fade",
       d: { sq: "Fillon në mes të anës, rreth tëmthave. Ekuilibri më i kërkuar mes të butës dhe të guximshmes.",
            en: "Starts halfway up the sides, around the temples. The most requested balance between subtle and bold." },
@@ -142,6 +148,7 @@ window.PRIVE = {
       how:   { sq: "Argjilë ose pastë për teksturë sipër; anët nuk kanë nevojë për asgjë.",
                en: "Clay or paste for texture on top; the sides need nothing." } },
     { id: "skin", group: "fade", fade: "skin", top: 18, beard: "stubble", extras: ["lineup"], weeks: 2,
+      fit: { face: ["oval", "square"], hair: ["straight", "wavy", "coily"], effort: 0, vibe: "bold" },
       sq: "Skin fade", en: "Skin fade",
       d: { sq: "Anët shkojnë deri në lëkurë, pastaj kalojnë butë në flokë. Kontrasti më i fortë që mund të kesh.",
            en: "The sides go down to bare skin, then blend smoothly into the hair. The strongest contrast you can get." },
@@ -153,6 +160,7 @@ window.PRIVE = {
       how:   { sq: "Sipër si të duash; anët nuk kërkojnë asnjë stilim. Kontrasti humbet shpejt, prandaj rifreskim i shpeshtë.",
                en: "Style the top however you like; the sides need nothing. The contrast fades quickly, so plan frequent touch-ups." } },
     { id: "high", group: "fade", fade: "high", top: 12, beard: "none", extras: ["lineup"], weeks: 2,
+      fit: { face: ["round", "oval"], hair: ["straight", "wavy", "thin"], effort: 0, vibe: "bold" },
       sq: "High & tight", en: "High & tight",
       d: { sq: "Fade i lartë deri afër majës, me pak flokë sipër. I pastër dhe pa asnjë rregullim në mëngjes.",
            en: "A high fade almost up to the crown with a short top. Clean, with zero styling in the morning." },
@@ -164,6 +172,7 @@ window.PRIVE = {
       how:   { sq: "Asgjë, ose pak pastë mat sipër.",
                en: "Nothing, or a touch of matte paste on top." } },
     { id: "drop", group: "fade", fade: "mid", top: 40, beard: "none", extras: [], weeks: 3,
+      fit: { face: ["oval", "round"], hair: ["curly", "coily", "wavy"], effort: 1, vibe: "modern" },
       sq: "Drop fade", en: "Drop fade",
       d: { sq: "Fade-i bie pas veshit dhe ndjek formën e kokës drejt zverkut, duke krijuar një hark të butë.",
            en: "The fade drops behind the ear and follows the head down to the nape, forming a soft arc." },
@@ -175,6 +184,7 @@ window.PRIVE = {
       how:   { sq: "Krem për kaçurrela ose pastë, sipas teksturës sipër.",
                en: "Curl cream or paste, depending on the texture on top." } },
     { id: "hitop", group: "fade", fade: "high", top: 80, beard: "none", extras: ["lineup"], weeks: 3,
+      fit: { face: ["round", "oval", "square"], hair: ["coily"], effort: 2, vibe: "bold" },
       sq: "Hi-top fade", en: "Hi-top fade",
       d: { sq: "Anë të shkurtra dhe sipër flokë të gjata, të ngritura drejt e lart në formë kubi. Klasik i viteve '90.",
            en: "Short sides with a tall top stood straight up into a block. A '90s classic." },
@@ -186,6 +196,7 @@ window.PRIVE = {
       how:   { sq: "Krehër me dhëmbë të rrallë dhe pak spraj; forma rregullohet shpesh.",
                en: "A pick comb and a little spray; the shape needs regular tidying." } },
     { id: "taper", group: "fade", fade: "taper", top: 45, beard: "none", extras: [], weeks: 4,
+      fit: { face: ["oval", "square", "round", "long"], hair: ["straight", "wavy", "curly", "thin"], effort: 1, vibe: "classic" },
       sq: "Taper klasik", en: "Classic taper",
       d: { sq: "Shkurtim gradual vetëm te konturet: tëmthat dhe zverku. Më i butë se fade-i, ideal për zyrë.",
            en: "Gradual shortening only at the edges: temples and nape. Softer than a fade, ideal for the office." },
@@ -197,6 +208,7 @@ window.PRIVE = {
       how:   { sq: "Krem i lehtë dhe krehër, ose lëre natyral.",
                en: "A light cream and a comb, or leave it natural." } },
     { id: "pomp", group: "classic", fade: "low", top: 70, beard: "none", extras: [], weeks: 3,
+      fit: { face: ["round", "oval"], hair: ["straight", "wavy"], effort: 2, vibe: "classic" },
       sq: "Pompadour", en: "Pompadour",
       d: { sq: "Volum i madh përpara, i krehur lart e mbrapa, me anë të shkurtra. Kërkon fen dhe pak pomadë.",
            en: "Big volume at the front, swept up and back, with short sides. Needs a blow-dry and a little pomade." },
@@ -208,6 +220,7 @@ window.PRIVE = {
       how:   { sq: "Fen me furçë të rrumbullakët lart e mbrapa, pastaj pomadë me shkëlqim.",
                en: "Blow-dry up and back with a round brush, then a shiny pomade." } },
     { id: "slick", group: "classic", fade: "taper", top: 70, beard: "short", extras: [], weeks: 4,
+      fit: { face: ["oval", "square"], hair: ["straight", "wavy"], effort: 2, vibe: "classic" },
       sq: "Slick back", en: "Slick back",
       d: { sq: "Flokë mesatare të krehura mbrapa me xhel ose pomadë, me anë të pastra. Elegant dhe serioz.",
            en: "Medium-length hair combed straight back with gel or pomade, clean sides. Sharp and grown-up." },
@@ -219,6 +232,7 @@ window.PRIVE = {
       how:   { sq: "Pomadë me bazë uji ose xhel mbi flokë pak të lagura, krehur drejt mbrapa.",
                en: "Water-based pomade or gel on slightly damp hair, combed straight back." } },
     { id: "part", group: "classic", fade: "none", top: 45, beard: "none", extras: ["part"], weeks: 4,
+      fit: { face: ["square", "oval"], hair: ["straight", "wavy", "thin"], effort: 1, vibe: "classic" },
       sq: "Side part", en: "Side part",
       d: { sq: "Vijë anësore e qartë dhe flokë të krehura në njërën anë. Prerja e zotërinjve, nuk del kurrë nga moda.",
            en: "A clean side parting with the hair combed to one side. The gentleman's cut that never dates." },
@@ -230,6 +244,7 @@ window.PRIVE = {
       how:   { sq: "Krehër dhe pak pomadë mat ose krem, krehur në njërën anë.",
                en: "A comb and a little matte pomade or cream, combed to one side." } },
     { id: "buzz", group: "short", fade: "none", top: 3, beard: "stubble", extras: [], weeks: 2,
+      fit: { face: ["oval", "square"], hair: ["straight", "wavy", "curly", "coily", "thin"], effort: 0, vibe: "bold" },
       sq: "Buzz cut", en: "Buzz cut",
       d: { sq: "E njëjta gjatësi kudo me makinë, zakonisht 3–9 mm. Asnjë krehje: lahesh dhe del.",
            en: "One length all over with clippers, usually 3–9 mm. No styling: wash and go." },
@@ -241,6 +256,7 @@ window.PRIVE = {
       how:   { sq: "Asnjë: vetëm larje. Në verë, krem dielli edhe në kokë.",
                en: "None: just wash it. In summer, sunscreen on your scalp too." } },
     { id: "crew", group: "short", fade: "taper", top: 15, beard: "none", extras: [], weeks: 3,
+      fit: { face: ["square", "oval"], hair: ["straight", "wavy", "thin"], effort: 0, vibe: "classic" },
       sq: "Crew cut", en: "Crew cut",
       d: { sq: "Pak më e gjatë përpara e sipër, anët të shkurtra. Klasikja që i rri mirë pothuajse çdo fytyre.",
            en: "A little longer at the front and top, short sides. The classic that suits almost every face." },
@@ -252,6 +268,7 @@ window.PRIVE = {
       how:   { sq: "Pak argjilë përpara, e ngritur lehtë ose krehur anash.",
                en: "A little clay at the front, pushed up slightly or to the side." } },
     { id: "crop", group: "short", fade: "mid", top: 25, beard: "none", extras: ["lineup"], weeks: 3,
+      fit: { face: ["oval", "long"], hair: ["straight", "wavy", "thin"], effort: 0, vibe: "modern" },
       sq: "French crop", en: "French crop",
       d: { sq: "Sipër me teksturë dhe balluke e drejtë përpara, anët me fade. Modern dhe i lehtë për t'u rregulluar.",
            en: "A textured top with a short straight fringe and faded sides. Modern and easy to style." },
@@ -263,6 +280,7 @@ window.PRIVE = {
       how:   { sq: "Pluhur teksture ose argjilë mat, flokët përpara me gishta.",
                en: "Texture powder or matte clay, pushed forward with your fingers." } },
     { id: "curly", group: "long", fade: "mid", top: 55, beard: "none", extras: [], weeks: 4,
+      fit: { face: ["oval", "round", "long"], hair: ["curly", "wavy", "coily"], effort: 1, vibe: "modern" },
       sq: "Kaçurrela sipër", en: "Curly top",
       d: { sq: "Kaçurrelat lihen të lira sipër dhe anët pastrohen, që forma të duket e qëllimshme, jo e harruar.",
            en: "Curls left free on top with tidy sides, so the shape looks intentional, not overgrown." },
@@ -274,6 +292,7 @@ window.PRIVE = {
       how:   { sq: "Krem për kaçurrela mbi flokë të lagura, pastaj lëri të thahen pa i prekur shumë.",
                en: "Curl cream on wet hair, then let it dry without touching it too much." } },
     { id: "long", group: "long", fade: "none", top: 80, beard: "short", extras: [], weeks: 6,
+      fit: { face: ["square", "oval"], hair: ["straight", "wavy", "curly"], effort: 2, vibe: "bold" },
       sq: "Flokë të gjata", en: "Long hair",
       d: { sq: "Flokët mbahen në formë duke shkurtuar majat dhe pastruar konturet, pa humbur gjatësinë.",
            en: "Kept in shape by trimming the ends and cleaning the edges, without losing length." },
@@ -318,6 +337,32 @@ window.PRIVE = {
       how:   { sq: "Pas rruajtjes: krem hidratues pa alkool; shmang diellin e fortë atë ditë.",
                en: "Afterwards: an alcohol-free moisturiser; avoid strong sun that day." } }
   ],
+
+  // The Privé Ritual section: the signature service it books (its price and length come
+  // from `services`), and what happens at each minute of the visit.
+  ritual: {
+    service: "ritual",
+    steps: [
+      { at: 0,  sq: "Konsulta", en: "Consultation",
+        d: { sq: "Flasim për formën e fytyrës, flokët dhe sa kohë ke në mëngjes, para se të prekim gërshërët.",
+             en: "We talk about your face shape, your hair and how much time you have in the morning before the scissors come out." } },
+      { at: 5,  sq: "Larja", en: "Wash",
+        d: { sq: "Shampo dhe masazh i kokës, që prerja të fillojë në flokë të pastër e të qetë.",
+             en: "Shampoo and a scalp massage, so the cut starts on clean, relaxed hair." } },
+      { at: 15, sq: "Prerja", en: "The cut",
+        d: { sq: "Fade ose gërshërë, sipas asaj që zgjodhe, me kalime të buta dhe konture të sakta.",
+             en: "Fade or scissors, whichever you chose, with smooth blends and sharp outlines." } },
+      { at: 45, sq: "Mjekra & peshqiri", en: "Beard & hot towel",
+        d: { sq: "Peshqiri i nxehtë zbut qimen, pastaj forma dhe konturet me brisk.",
+             en: "A hot towel softens the beard, then the shape and the lines are set with a razor." } },
+      { at: 60, sq: "Maska", en: "Face mask",
+        d: { sq: "Maskë që qetëson lëkurën pas briskut dhe e lë të freskët.",
+             en: "A mask that calms the skin after the razor and leaves it fresh." } },
+      { at: 70, sq: "Stilimi", en: "Styling",
+        d: { sq: "Produkti i duhur dhe dy lëvizjet që të duhen për ta bërë vetë në shtëpi.",
+             en: "The right product, and the two moves you need to do it yourself at home." } }
+    ]
+  },
 
   // Photos: put files in assets/img/ and list them here, e.g. "assets/img/cut-1.jpg".
   photos: {

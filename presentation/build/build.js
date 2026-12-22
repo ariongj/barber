@@ -72,6 +72,27 @@ async function mapReady(p) {
   console.warn("map did not load");
 }
 
+// answer the style finder: square face, curly hair, 5 minutes, modern (top three all have photos)
+async function quiz(p) {
+  // only the current question's options are on the page, so the value alone picks the button
+  for (const v of ["square", "curly", "1", "modern"]) {
+    await p.waitForSelector(`#quiz .opt[data-v="${v}"]`, { timeout: 5000 });
+    await p.evaluate((x) => document.querySelector(`#quiz .opt[data-v="${x}"]`).click(), v);
+    await wait(800);
+  }
+  await p.waitForSelector("#quiz .match", { timeout: 5000 });
+  await wait(1600);
+}
+// scroll the ritual so that `share` of its pinned run has passed
+async function ritualAt(p, share) {
+  await p.evaluate((f) => {
+    const r = document.querySelector("#ritual");
+    const top = r.getBoundingClientRect().top + scrollY;
+    window.scrollTo(0, top + f * (r.offsetHeight - innerHeight));
+  }, share);
+  await wait(900);
+}
+
 async function shots(browser, base) {
   // ---------- desktop ----------
   let ctx = await browser.newContext({ viewport: { width: 1600, height: 900 }, deviceScaleFactor: 1.5 });
@@ -113,6 +134,10 @@ async function shots(browser, base) {
   await p.keyboard.press("Escape");
   await wait(500);
 
+  await at(p, "#finder", 40); await shot(p, "d-finder-q");
+  await quiz(p);
+  await at(p, "#quiz", -40); await photos(p, "#quiz img"); await shot(p, "d-finder");
+  await ritualAt(p, 0.48); await shot(p, "d-ritual");
   await at(p, "#menu", 40); await shot(p, "d-menu");
   await at(p, "#visit", 40); await mapReady(p); await shot(p, "d-visit");
   await ctx.close();
@@ -130,6 +155,10 @@ async function shots(browser, base) {
   await p.evaluate(() => document.querySelector("#labFade [data-fade=skin]").click());
   await at(p, "#lab", -100); await photos(p, "#lab img"); await shot(p, "m-lab");
   await at(p, "#menu", 0); await shot(p, "m-menu");
+  await at(p, "#quiz", -90); await shot(p, "m-finder-q");
+  await quiz(p);
+  await at(p, "#quiz", -84); await photos(p, "#quiz img"); await shot(p, "m-finder");
+  await ritualAt(p, 0.55); await shot(p, "m-ritual");
   await at(p, "#lookbook", 0);
   await p.evaluate(() => document.querySelector('#looksRail .look[data-id="hitop"]:not([aria-hidden])').click());
   await wait(900); await photos(p, "#sheet img"); await shot(p, "m-guide");

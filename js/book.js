@@ -332,12 +332,55 @@
     if (!win) setTimeout(() => { location.href = url; }, 1200);
   });
 
+  // The shop's local date and time as a UTC timestamp, for the calendar file.
+  function shopTimeToUTC(ymd, hhmm) {
+    const [y, m, d] = ymd.split("-").map(Number);
+    const [h, mi] = hhmm.split(":").map(Number);
+    const guess = Date.UTC(y, m - 1, d, h, mi);
+    const offsetAt = (ts) => {
+      const p = Object.fromEntries(new Intl.DateTimeFormat("en-US", {
+        timeZone: C.timezone, year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit", hourCycle: "h23"
+      }).formatToParts(new Date(ts)).map((x) => [x.type, x.value]));
+      return Date.UTC(+p.year, +p.month - 1, +p.day, +p.hour % 24, +p.minute) - ts;
+    };
+    let ts = guess - offsetAt(guess);
+    ts = guess - offsetAt(ts);
+    return ts;
+  }
+  const icsStamp = (ts) => new Date(ts).toISOString().replace(/[-:]/g, "").replace(/\.\d{3}/, "");
+  const icsText = (s) => String(s).replace(/[\\;,]/g, (c) => "\\" + c).replace(/\n/g, "\\n");
+
+  function calendarFile(s, no) {
+    const start = shopTimeToUTC(state.date, state.time);
+    const place = [C.address, C.city].filter(Boolean).join(", ");
+    const lines = [
+      "BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Prive Hair Studio//Booking//EN", "CALSCALE:GREGORIAN", "METHOD:PUBLISH",
+      "BEGIN:VEVENT",
+      `UID:${no}-${state.date.replace(/-/g, "")}${state.time.replace(":", "")}@prive-hair-studio`,
+      `DTSTAMP:${icsStamp(Date.now())}`,
+      `DTSTART:${icsStamp(start)}`,
+      `DTEND:${icsStamp(start + s.min * 60000)}`,
+      `SUMMARY:${icsText(fill(t("calTitle"), { name: C.name }) + " · " + s.name)}`,
+      `DESCRIPTION:${icsText(t("calNote") + "\n" + t("msgTicket") + ": Nr. " + no)}`,
+      place ? `LOCATION:${icsText(place)}` : "",
+      "BEGIN:VALARM", "ACTION:DISPLAY", "TRIGGER:-PT2H", `DESCRIPTION:${icsText(C.name)}`, "END:VALARM",
+      "END:VEVENT", "END:VCALENDAR"
+    ].filter(Boolean);
+    return new Blob([lines.join("\r\n") + "\r\n"], { type: "text/calendar;charset=utf-8" });
+  }
+
   function showDone(s, no, url) {
     $("#doneNo").textContent = no;
     $("#doneText").textContent = waNumber ? t("doneWa") : t("doneIg");
     $("#doneRows").innerHTML = [
       [t("msgService"), s.name], [t("msgDate"), fmtDate(state.date)], [t("msgTime"), state.time], [t("total"), price(s.price)]
     ].map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join("");
+    const cal = $("#doneCal");
+    if (cal.dataset.url) URL.revokeObjectURL(cal.dataset.url);
+    cal.dataset.url = URL.createObjectURL(calendarFile(s, no));
+    cal.href = cal.dataset.url;
+    cal.download = `prive-${state.date}-${state.time.replace(":", "")}.ics`;
+    $("#doneCalLabel").textContent = t("addCal");
     const again = $("#doneAgain");
     again.href = url;
     again.textContent = waNumber ? t("openWa") : t("openIg");
@@ -355,6 +398,10 @@
     requestAnimationFrame(() => el.classList.add("is-on"));
     clearTimeout(toastTimer);
     toastTimer = setTimeout(() => { el.classList.remove("is-on"); setTimeout(() => (el.hidden = true), 300); }, 3800);
+  }
+
+  if ("serviceWorker" in navigator && location.protocol === "https:") {
+    window.addEventListener("load", () => navigator.serviceWorker.register("sw.js").catch(() => {}));
   }
 
   applyLang(lang);

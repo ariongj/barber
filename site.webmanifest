@@ -3,6 +3,7 @@
   "short_name": "Privé",
   "description": "Fade, mjekër dhe rruajtje me peshqir të nxehtë. Rezervo online, pa pritje.",
   "lang": "sq",
+  "id": "./",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
@@ -12,5 +13,10 @@
     { "src": "assets/icon-192.png", "sizes": "192x192", "type": "image/png" },
     { "src": "assets/icon-512.png", "sizes": "512x512", "type": "image/png" },
     { "src": "assets/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "Rezervo termin", "short_name": "Rezervo", "url": "book.html", "icons": [{ "src": "assets/icon-192.png", "sizes": "192x192" }] },
+    { "name": "Gjej stilin tënd", "short_name": "Gjej stilin", "url": "./#finder", "icons": [{ "src": "assets/icon-192.png", "sizes": "192x192" }] },
+    { "name": "Fade Lab", "url": "./#lab", "icons": [{ "src": "assets/icon-192.png", "sizes": "192x192" }] }
   ]
 }

@@ -924,6 +924,217 @@
   }
 
   /* ======================================================================
+     Style finder: four questions, then the three styles that fit best
+     ====================================================================== */
+  const QUIZ = $("#quiz");
+  const FQ = [
+    { key: "face", opts: ["oval", "round", "square", "long", "unsure"] },
+    { key: "hair", opts: ["straight", "wavy", "curly", "coily", "thin"] },
+    { key: "effort", opts: [0, 1, 2] },
+    { key: "vibe", opts: ["classic", "modern", "bold"] }
+  ];
+  const GLYPH = {
+    oval: '<ellipse cx="24" cy="24" rx="13" ry="17"/><path d="M19 30c3 2.5 7 2.5 10 0" opacity=".5"/>',
+    round: '<circle cx="24" cy="24" r="16.5"/><path d="M19 30c3 2.5 7 2.5 10 0" opacity=".5"/>',
+    square: '<path d="M10 12c0-3 2-4 5-4h18c3 0 5 1 5 4v18c0 6-5 10-14 10S10 36 10 30z"/><path d="M19 30c3 2.5 7 2.5 10 0" opacity=".5"/>',
+    long: '<rect x="13.5" y="4" width="21" height="40" rx="10.5"/><path d="M20 33c2.5 2 5.5 2 8 0" opacity=".5"/>',
+    unsure: '<circle cx="24" cy="24" r="16.5" stroke-dasharray="3 4"/><path d="M19.5 20a4.5 4.5 0 1 1 6.6 4c-1.5.8-2.1 1.7-2.1 3.2M24 31.5v.6"/>',
+    straight: '<path d="M14 9v30M24 9v30M34 9v30"/>',
+    wavy: '<path d="M14 9c-4 5 4 10 0 15s4 10 0 15M24 9c-4 5 4 10 0 15s4 10 0 15M34 9c-4 5 4 10 0 15s4 10 0 15"/>',
+    curly: '<circle cx="14" cy="15" r="4.5"/><circle cx="24" cy="15" r="4.5"/><circle cx="34" cy="15" r="4.5"/><circle cx="19" cy="25" r="4.5"/><circle cx="29" cy="25" r="4.5"/><circle cx="14" cy="35" r="4.5"/><circle cx="24" cy="35" r="4.5"/><circle cx="34" cy="35" r="4.5"/>',
+    coily: Array.from({ length: 25 }, (_, i) => `<circle cx="${10 + (i % 5) * 7}" cy="${10 + Math.floor(i / 5) * 7}" r="2.1"/>`).join(""),
+    thin: '<path d="M14 24v15M24 13v26M34 28v11" /><path d="M11 9h26" stroke-dasharray="2 5" opacity=".5"/>',
+    e0: '<circle cx="24" cy="24" r="16.5"/><path d="M24 24V12"/><circle cx="24" cy="24" r="1.6" fill="currentColor"/>',
+    e1: '<circle cx="24" cy="24" r="16.5"/><path d="M24 24V7.5A16.5 16.5 0 0 1 32.25 9.71z" fill="currentColor" fill-opacity=".35" stroke="none"/><path d="M24 24V12M24 24l6-10.4"/>',
+    e2: '<circle cx="24" cy="24" r="16.5"/><path d="M24 24V7.5A16.5 16.5 0 0 1 40.5 24z" fill="currentColor" fill-opacity=".35" stroke="none"/><path d="M24 24V12M24 24h12"/>',
+    classic: '<rect x="8" y="16" width="32" height="7" rx="2"/><path d="M11 23v10M15 23v10M19 23v10M23 23v10M27 23v10M31 23v10M35 23v10"/>',
+    modern: '<path d="M10 12h28M10 18h23M10 24h18M10 30h13M10 36h8"/>',
+    bold: '<path d="M27.5 6 13 27h10.5L20 42l15-22H24.5z"/>'
+  };
+  const glyphFor = (key, v) => GLYPH[key === "effort" ? "e" + v : v];
+  const finder = { step: 0, answers: {} };
+
+  function scoreLook(l, a) {
+    // face and hair weigh most; a style made for fewer face shapes or hair types
+    // scores a little higher when it does match, so close calls still rank apart
+    const f = l.fit, why = [];
+    const sharp = (list, n) => 0.4 * (1 - (list.length - 1) / (n - 1));
+    let s = 0;
+    if (a.face === "unsure") s += 1.6;
+    else if (f.face.includes(a.face)) { s += 3 + sharp(f.face, 4); why.push(fill(t("whyFace"), { x: t("faceOf")[a.face] })); }
+    if (f.hair.includes(a.hair)) { s += 3 + sharp(f.hair, 5); why.push(fill(t("whyHair"), { x: t("hairOf")[a.hair] })); }
+    const d = Math.abs(f.effort - a.effort);
+    s += 2 - d;
+    if (!d) why.push(t("effortWhy")[f.effort]);
+    if (f.vibe === a.vibe) { s += 2; why.push(t("vibeWhy")[f.vibe]); }
+    else if (f.vibe === "modern" || a.vibe === "modern") s += 0.75;
+    return { l, s, pct: clamp(Math.round((s / 10.8) * 100), 5, 98), why };
+  }
+
+  function renderFinder(focus) {
+    const { step, answers } = finder;
+    if (step >= FQ.length) return renderFinderResults(focus);
+    const q = FQ[step];
+    const text = t("fq")[q.key];
+    const segs = FQ.map((_, i) => `<i class="${i < step ? "is-done" : i === step ? "is-now" : ""}"></i>`).join("");
+    QUIZ.innerHTML = `
+      <div class="quiz__top">
+        <button type="button" class="quiz__back" data-back ${step ? "" : "hidden"}>← ${esc(t("fBack"))}</button>
+        <div class="quiz__bar" aria-hidden="true">${segs}</div>
+        <span class="quiz__count">${esc(fill(t("fCount"), { n: step + 1, total: FQ.length }))}</span>
+      </div>
+      <div class="quiz__pane" data-step="${step}">
+        <h3 class="quiz__title" tabindex="-1">${esc(text.t)}</h3>
+        <p class="quiz__hint">${esc(text.h)}</p>
+        <div class="quiz__opts quiz__opts--${q.opts.length}" role="group" aria-label="${esc(text.t)}">
+          ${q.opts.map((v, i) => {
+            const [label, sub] = t("fo")[q.key][v];
+            return `<button type="button" class="opt" data-v="${esc(v)}" aria-pressed="${answers[q.key] === v}" style="--i:${i}">
+              <svg class="opt__g" viewBox="0 0 48 48" aria-hidden="true">${glyphFor(q.key, v)}</svg>
+              <b>${esc(label)}</b><small>${esc(sub)}</small></button>`;
+          }).join("")}
+        </div>
+      </div>`;
+    if (focus) $(".quiz__title", QUIZ).focus({ preventScroll: true });
+  }
+
+  function renderFinderResults(focus) {
+    const a = finder.answers;
+    const ranked = C.looks.filter((l) => l.fit).map((l) => scoreLook(l, a)).sort((x, y) => y.s - x.s).slice(0, 3);
+    const profile = FQ.map((q) => t("fo")[q.key][a[q.key]][0]).join(" · ");
+    QUIZ.innerHTML = `
+      <div class="quiz__top">
+        <span class="quiz__count">${esc(t("fResKicker"))}</span>
+        <button type="button" class="quiz__back" data-restart>${esc(t("fRestart"))} ↺</button>
+      </div>
+      <div class="quiz__pane quiz__pane--res">
+        <div class="quiz__reshead">
+          <h3 class="quiz__title" tabindex="-1">${t("fResTitle")}</h3>
+          <p class="quiz__profile">${esc(profile)}</p>
+        </div>
+        <div class="matches">
+          ${ranked.map((r, i) => {
+            const l = r.l, ph = photoOf(l.photo), q = quote({ ...l, extras: l.extras });
+            return `<article class="match" style="--i:${i}">
+              <div class="match__art">
+                ${ph.src ? `<img src="${esc(ph.src)}" alt="${esc(local(l))}" loading="lazy" decoding="async" />` : placeholder(l)}
+                <span class="match__rank">#${i + 1}</span>
+              </div>
+              <div class="match__body">
+                <div class="match__score"><b data-pct="${r.pct}">0%</b><span>${esc(t("fMatch"))}</span></div>
+                <i class="match__bar" aria-hidden="true"><i style="--w:${r.pct / 100}"></i></i>
+                <h4 class="match__name">${esc(local(l))}</h4>
+                <ul class="match__why">${r.why.slice(0, 3).map((w) => `<li>${esc(w)}</li>`).join("")}</ul>
+                <p class="match__meta">${q.min} ${t("min")} · <b>${price(q.price)}</b>${l.weeks ? ` · ${esc(upkeepText(l))}` : ""}</p>
+                <div class="match__actions">
+                  <a class="btn btn--red" href="${esc(bookUrl({ look: l.id }))}">${esc(t("fBook"))}</a>
+                  <button type="button" class="btn btn--line" data-try="${esc(l.id)}">${esc(t("fTry"))}</button>
+                  <button type="button" class="btn btn--line" data-open="${esc(l.id)}">${esc(t("fGuide"))}</button>
+                </div>
+              </div>
+            </article>`;
+          }).join("")}
+        </div>
+        <p class="quiz__note">${esc(t("fNote"))}</p>
+      </div>`;
+    if (focus) $(".quiz__title", QUIZ).focus({ preventScroll: true });
+    // count the match scores up once the cards are in
+    $$(".match__score b", QUIZ).forEach((b, i) => {
+      const to = Number(b.dataset.pct);
+      if (reduceMotion) { b.textContent = to + "%"; return; }
+      const t0 = performance.now() + 250 + i * 120;
+      const tick = (now) => {
+        const k = clamp((now - t0) / 900, 0, 1);
+        b.textContent = Math.round(to * (1 - Math.pow(1 - k, 3))) + "%";
+        if (k < 1) requestAnimationFrame(tick);
+      };
+      requestAnimationFrame(tick);
+    });
+  }
+
+  QUIZ.addEventListener("click", (e) => {
+    const opt = e.target.closest(".opt");
+    if (opt) {
+      const q = FQ[finder.step];
+      const v = q.opts.find((o) => String(o) === opt.dataset.v);
+      finder.answers[q.key] = v;
+      $$(".opt", QUIZ).forEach((b) => b.setAttribute("aria-pressed", String(b === opt)));
+      QUIZ.classList.add("is-busy");
+      setTimeout(() => {
+        QUIZ.classList.remove("is-busy");
+        finder.step += 1;
+        renderFinder(true);
+        if (finder.step >= FQ.length) {
+          const top = QUIZ.getBoundingClientRect().top;
+          if (top < 0 || top > innerHeight * 0.4) scrollTo({ top: scrollY + top - 100, behavior: smooth });
+        }
+      }, reduceMotion ? 0 : 260);
+      return;
+    }
+    if (e.target.closest("[data-back]")) { finder.step = Math.max(0, finder.step - 1); renderFinder(true); return; }
+    if (e.target.closest("[data-restart]")) { finder.step = 0; finder.answers = {}; renderFinder(true); return; }
+    const tr = e.target.closest("[data-try]");
+    if (tr) { loadLook(tr.dataset.try); return; }
+    const op = e.target.closest("[data-open]");
+    if (op) openSheet(op.dataset.open);
+  });
+
+  /* ======================================================================
+     The Privé Ritual: the minutes of the signature visit advance as you scroll
+     ====================================================================== */
+  const ritual = $("#ritual");
+  const R = C.ritual || { steps: [] };
+  const ritualService = C.services.find((s) => s.id === R.service) || { min: 75, price: 18, sq: "Privé Ritual", en: "Privé Ritual" };
+  const RT = ritualService.min;
+  const RARC = 2 * Math.PI * 104;
+  const pinRitual = !reduceMotion && R.steps.length > 0;
+  let ritualOn = false, ritualMinShown = -1;
+  ritual.classList.toggle("is-pinned", pinRitual);
+  ritual.hidden = !R.steps.length;
+
+  function renderRitual() {
+    if (!R.steps.length) return;
+    $("#ritualLead").textContent = fill(t(pinRitual ? "ritualLead" : "ritualLeadStill"), { name: local(ritualService), min: RT });
+    $("#ritualCta").textContent = fill(t("ritualCta"), { price: price(ritualService.price) });
+    $("#ritualBook").href = bookUrl({ s: ritualService.id });
+    $("#ritualOf").textContent = fill(t("ritualOf"), { min: RT });
+    $("#ritualSteps").innerHTML = R.steps.map((s, i) => `
+      <li class="rstep" data-i="${i}">
+        <span class="rstep__t">${String(s.at).padStart(2, "0")}′</span>
+        <div><h3 class="rstep__name">${esc(local(s))}</h3><p class="rstep__d">${esc(local(s.d))}</p></div>
+      </li>`).join("") + `<li class="rstep rstep--end" data-i="${R.steps.length}"><span class="rstep__t">${RT}′</span><div><h3 class="rstep__name">${esc(t("ritualDone"))}</h3></div></li>`;
+    $("#ritualTicks").innerHTML = R.steps.concat([{ at: RT }]).map((s) => {
+      const a = (s.at / RT) * 2 * Math.PI - Math.PI / 2;
+      return `<circle class="ritual__tick" data-at="${s.at}" cx="${(120 + 104 * Math.cos(a)).toFixed(2)}" cy="${(120 + 104 * Math.sin(a)).toFixed(2)}" r="5"/>`;
+    }).join("");
+    $("#ritualArc").style.strokeDasharray = RARC.toFixed(2);
+    ritualMinShown = -1;
+    updateRitual(true);
+  }
+
+  function updateRitual(force) {
+    let minute = RT;
+    if (pinRitual) {
+      const r = ritual.getBoundingClientRect();
+      const p = clamp(-r.top / Math.max(1, r.height - innerHeight), 0, 1);
+      minute = Math.round(clamp(p / 0.9, 0, 1) * RT);
+    }
+    if (minute === ritualMinShown && !force) return;
+    ritualMinShown = minute;
+    $("#ritualMin").textContent = String(minute).padStart(2, "0");
+    $("#ritualArc").style.strokeDashoffset = (RARC * (1 - minute / RT)).toFixed(2);
+    let cur = 0;
+    R.steps.forEach((s, i) => { if (minute >= s.at) cur = i; });
+    if (minute >= RT) cur = R.steps.length;
+    $$(".rstep", ritual).forEach((li, i) => {
+      li.classList.toggle("is-on", pinRitual ? i === cur : true);
+      li.classList.toggle("is-done", pinRitual && i < cur);
+    });
+    $$(".ritual__tick", ritual).forEach((c) => c.classList.toggle("is-done", minute >= Number(c.dataset.at)));
+    ritual.classList.toggle("is-end", minute >= RT);
+  }
+
+  /* ======================================================================
      Toast
      ====================================================================== */
   let toastTimer;
@@ -993,6 +1204,7 @@
     velocity += dy;
     const fr = finaleOn ? finaleWord.getBoundingClientRect() : null;
     if (manifestoOn) updateManifesto();
+    if (ritualOn && pinRitual) updateRitual();
 
     // writes
     const menuOpen = document.body.classList.contains("menu-open");
@@ -1069,11 +1281,12 @@
         if (e.isIntersecting) links.forEach((a) => a.classList.toggle("is-active", a.getAttribute("href") === "#" + e.target.id));
       });
     }, { rootMargin: "-45% 0px -50% 0px" });
-    ["lab", "lookbook", "menu", "visit"].forEach((id) => spy.observe(document.getElementById(id)));
+    ["lab", "lookbook", "finder", "menu", "visit"].forEach((id) => spy.observe(document.getElementById(id)));
 
     new IntersectionObserver(([e]) => { tickerOn = e.isIntersecting; startTicker(); }).observe($(".ticker"));
     new IntersectionObserver(([e]) => { manifestoOn = e.isIntersecting; if (manifestoOn) updateManifesto(); }).observe(manifesto);
     new IntersectionObserver(([e]) => { finaleOn = e.isIntersecting; }).observe(finaleWord);
+    new IntersectionObserver(([e]) => { ritualOn = e.isIntersecting; if (ritualOn) updateRitual(); }).observe(ritual);
 
     const dock = $("#dock");
     new IntersectionObserver(([e]) => dock.classList.toggle("is-on", !e.isIntersecting), { rootMargin: "-50% 0px 0px 0px" }).observe(hero);
@@ -1115,6 +1328,8 @@
     renderLabControls();
     updateLab(false);
     renderLooks();
+    renderFinder(false);
+    renderRitual();
     renderMenu();
     renderDial();
     renderContact();
@@ -1133,6 +1348,24 @@
     d.innerHTML = ICON.phone;
   }
   $("#year").textContent = new Date().getFullYear();
+
+  /* ======================================================================
+     App: works offline once visited, and can be installed on the phone
+     ====================================================================== */
+  if ("serviceWorker" in navigator && location.protocol === "https:") {
+    window.addEventListener("load", () => navigator.serviceWorker.register("sw.js").catch(() => {}));
+  }
+  let installEvt = null;
+  const showInstall = (on) => $$(".js-install").forEach((b) => (b.hidden = !on));
+  window.addEventListener("beforeinstallprompt", (e) => { e.preventDefault(); installEvt = e; showInstall(true); });
+  window.addEventListener("appinstalled", () => { installEvt = null; showInstall(false); });
+  $$(".js-install").forEach((b) => b.addEventListener("click", async () => {
+    if (!installEvt) return;
+    installEvt.prompt();
+    try { await installEvt.userChoice; } catch {}
+    installEvt = null;
+    showInstall(false);
+  }));
 
   setupHero();
   setupLookTrack();

@@ -10,6 +10,14 @@ window.I18N = {
     "nav.menu": "Prices",
     "nav.looks": "Styles",
     "nav.visit": "Visit",
+    "nav.finder": "Style finder",
+    "app.install": "Install as an app",
+    "bk.addCal": "Add to calendar",
+    "finder.kicker": "Style finder",
+    "finder.title": "Which style <em>suits you?</em>",
+    "finder.lead": "Four questions, half a minute. We'll show you the three cuts that suit your face, your hair and your mornings.",
+    "ritual.kicker": "The Ritual",
+    "ritual.title": "Your <em>hour.</em>",
     "cta.book": "Book an appointment",
     "cta.bookShort": "Book",
     "cta.lab": "Build your cut",
@@ -150,7 +158,55 @@ window.I18N = {
       f101: { low: "Fillon mbi vesh", mid: "Fillon te tëmthat", high: "Fillon afër majës", skin: "Deri në lëkurë" },
       added: "Prerja u shtua te rezervimi",
       country: "Kosovë",
-      concept: "Faqe koncept · çmimet, orari dhe kontakti janë shembull"
+      concept: "Faqe koncept · çmimet, orari dhe kontakti janë shembull",
+      // Style finder
+      fq: {
+        face:   { t: "Çfarë forme ka fytyra jote?", h: "Shiko në pasqyrë me flokët prapa. Nuk ka përgjigje të gabuar." },
+        hair:   { t: "Si janë flokët e tu?", h: "Si bien kur i lë të rriten pak." },
+        effort: { t: "Sa kohë ke në mëngjes?", h: "Për flokët, jo për kafen." },
+        vibe:   { t: "Cili stil të përfaqëson?", h: "Si do që të të shohin të tjerët." }
+      },
+      fo: {
+        face: {
+          oval: ["Ovale", "Pak më e gjatë se e gjerë"], round: ["E rrumbullakët", "Gjerësia sa gjatësia, faqe të buta"],
+          square: ["Katrore", "Nofull e fortë, kënde të qarta"], long: ["E gjatë", "Dukshëm më e gjatë se e gjerë"],
+          unsure: ["S'e di", "E shohim bashkë në studio"]
+        },
+        hair: {
+          straight: ["Të drejta", "Bien drejt"], wavy: ["Me valë", "Valë të lehta kur rriten"],
+          curly: ["Kaçurrela", "Kaçurrela të qarta"], coily: ["Afro", "Kaçurrela shumë të dendura"],
+          thin: ["Të rralla", "Po rrallohen ose tërhiqen"]
+        },
+        effort: { 0: ["0 min", "Zgjohem dhe dal"], 1: ["5 min", "Pak produkt dhe gati"], 2: ["10+ min", "Më pëlqen ta stiloj"] },
+        vibe: { classic: ["Klasik", "I rregullt, elegant"], modern: ["Modern", "I pastër, me fade"], bold: ["I guximshëm", "Kontrast dhe karakter"] }
+      },
+      fCount: "Pyetja {n} nga {total}",
+      fBack: "Prapa",
+      fRestart: "Fillo nga e para",
+      fResKicker: "Rezultati",
+      fResTitle: "Tre stilet <em>për ty</em>",
+      fMatch: "përputhje",
+      fTry: "Provoje",
+      fGuide: "Udhëzuesi",
+      fBook: "Rezervo",
+      fNote: "Në studio e përshtasim edhe më shumë sipas teje. Ky është pikënisja.",
+      whyFace: "I shkon {x}",
+      faceOf: { oval: "fytyrës ovale", round: "fytyrës së rrumbullakët", square: "fytyrës katrore", long: "fytyrës së gjatë" },
+      whyHair: "Punon me flokë {x}",
+      hairOf: { straight: "të drejta", wavy: "me valë", curly: "kaçurrela", coily: "afro", thin: "që rrallohen" },
+      effortWhy: ["Pa stilim në mëngjes", "Gati për 5 minuta", "Për ata që e duan stilimin"],
+      vibeWhy: { classic: "Pamje klasike", modern: "Pamje moderne", bold: "Pamje e guximshme" },
+      // Ritual
+      ritualLead: "{name}: {min} minuta vetëm për ty. Rrëshqit dhe shiko si kalon ora.",
+      ritualLeadStill: "{name}: {min} minuta vetëm për ty, hap pas hapi.",
+      ritualCta: "Rezervo Ritualin · {price}",
+      ritualOf: "nga {min} min",
+      ritualDone: "Gati. Del si i ri.",
+      // App
+      install: "Instaloje si aplikacion",
+      addCal: "Shto në kalendar",
+      calTitle: "Termin te {name}",
+      calNote: "Kërkesë për termin. Termini është i sigurt kur ta konfirmojë studio."
     },
     en: {
       all: "All",
@@ -212,7 +268,52 @@ window.I18N = {
       f101: { low: "Starts above the ear", mid: "Starts at the temples", high: "Starts near the crown", skin: "Goes down to the skin" },
       added: "Cut added to your booking",
       country: "Kosovo",
-      concept: "Concept site · prices, hours and contact are examples"
+      concept: "Concept site · prices, hours and contact are examples",
+      fq: {
+        face:   { t: "What shape is your face?", h: "Look in the mirror with your hair pulled back. There's no wrong answer." },
+        hair:   { t: "What's your hair like?", h: "How it falls when you let it grow a little." },
+        effort: { t: "How much time do you have in the morning?", h: "For your hair, not your coffee." },
+        vibe:   { t: "Which style is you?", h: "How you want others to see you." }
+      },
+      fo: {
+        face: {
+          oval: ["Oval", "A little longer than wide"], round: ["Round", "As wide as long, soft cheeks"],
+          square: ["Square", "Strong jaw, clear angles"], long: ["Long", "Clearly longer than wide"],
+          unsure: ["Not sure", "We'll look together in the studio"]
+        },
+        hair: {
+          straight: ["Straight", "Falls straight"], wavy: ["Wavy", "Light waves as it grows"],
+          curly: ["Curly", "Defined curls"], coily: ["Coily", "Tight, dense curls"],
+          thin: ["Thinning", "Thinning or receding"]
+        },
+        effort: { 0: ["0 min", "Wake up and go"], 1: ["5 min", "A little product, done"], 2: ["10+ min", "I enjoy styling it"] },
+        vibe: { classic: ["Classic", "Neat and elegant"], modern: ["Modern", "Clean, with a fade"], bold: ["Bold", "Contrast and character"] }
+      },
+      fCount: "Question {n} of {total}",
+      fBack: "Back",
+      fRestart: "Start again",
+      fResKicker: "Your result",
+      fResTitle: "Your top <em>three</em>",
+      fMatch: "match",
+      fTry: "Try it",
+      fGuide: "Guide",
+      fBook: "Book",
+      fNote: "In the studio we tailor it even more to you. This is the starting point.",
+      whyFace: "Suits {x}",
+      faceOf: { oval: "an oval face", round: "a round face", square: "a square face", long: "a long face" },
+      whyHair: "Works with {x}",
+      hairOf: { straight: "straight hair", wavy: "wavy hair", curly: "curly hair", coily: "coily hair", thin: "thinning hair" },
+      effortWhy: ["No styling in the morning", "Ready in five minutes", "For those who enjoy styling"],
+      vibeWhy: { classic: "Classic look", modern: "Modern look", bold: "Bold look" },
+      ritualLead: "{name}: {min} minutes just for you. Scroll to see how the hour goes.",
+      ritualLeadStill: "{name}: {min} minutes just for you, step by step.",
+      ritualCta: "Book the Ritual · {price}",
+      ritualOf: "of {min} min",
+      ritualDone: "Done. You walk out new.",
+      install: "Install as an app",
+      addCal: "Add to calendar",
+      calTitle: "Appointment at {name}",
+      calNote: "Appointment request. It's confirmed once the studio replies."
     }
   }
 };

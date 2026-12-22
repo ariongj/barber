@@ -9,9 +9,13 @@ A fast, single-page site with no build step and no dependencies. It is in **Alba
 - **Black-to-barber-pole reveal.** The page opens on black. A moment after it loads, the black lifts away in panels with a red, white and blue edge, and the striped Privé wordmark rolls in. It goes straight to the striped wordmark for people who ask for reduced motion.
 - **Fade Lab.** Choose fade height, length on top, beard and extras. A photo of the chosen fade (and beard) fills the stage when the config has one, switching instantly, while the price and time update live. "Book this cut" puts exactly that cut into the booking form.
 - **Style catalogue.** 18 styles in groups (Fade & taper, Classic, Short, Long, Beard) with filter buttons, running as an endless full-width strip that keeps moving (it slows to a stop on hover, and can be dragged or swiped). Each card opens a guide: what the style is, how to ask your barber for it, who it suits, how to style it, how often it needs a touch-up, time and price, with "Book this style" and "Try it in the Fade Lab". Below, "Fade 101" shows low, mid, high and skin fades side by side, with a gauge marking where each starts.
+- **Style finder.** Four quick questions (face shape, hair type, minutes in the morning, the look you want) rank the styles in the catalogue and show the top three with a match percentage and the reasons each one suits you, plus "Book", "Try it" (loads it into the Fade Lab) and "Guide".
+- **The Ritual.** The 75-minute signature package told as you scroll: the section stays in place while a clock fills from 0 to 75 minutes and each step (consultation, wash, cut, beard and hot towel, mask, styling) lights up in turn, ending on "Book the Ritual". With reduced motion it is a plain list.
 - **Booking page (`book.html`).** Every "Book" button opens a fast, phone-first page: service, day, time, name and phone, with a summary bar fixed at the bottom. It arrives with the choice already made from the price list (`?s=fade`), a style guide (`?look=skin`) or the Fade Lab (`?fade=mid&top=30&beard=short&x=lineup`). Each pick moves you to the next step, slots follow the opening hours and the service length, and a confirmation card with a request number appears after sending:
   - If a WhatsApp number is set, the request opens in WhatsApp with the message written out.
   - Otherwise the message is copied and Instagram DMs open (`ig.me/m/privehairstudioks`), so booking works with only the Instagram account.
+  - "Add to calendar" downloads the appointment as an `.ics` file (in the studio's time zone, with a reminder two hours before), which phones open straight into their calendar.
+- **Works like an app.** On phones the site can be installed to the home screen (an "Install as an app" button appears where the browser offers it), and a small service worker (`sw.js`) keeps the pages it has seen so they open without a connection. Moving between the site and the booking page uses a smooth page transition in browsers that support it.
 - **Hours dial.** A 24-hour clock shows each day's opening hours and the current time in Kosovo. The header shows whether the studio is open right now.
 - Smaller touches: a spinning barber-pole logo, a barber-pole scroll indicator, a ticker that speeds up as you scroll, a manifesto that lights up word by word, and magnetic buttons.
 
@@ -31,6 +35,8 @@ Everything about the shop is in **`js/config.js`**:
 | `lab` | Fade Lab prices and times: base price per fade, scissor extra for long tops, beard styles, extras |
 | `lab.photos` | Real photos per fade and beard style, shown in the Fade Lab and Fade 101. A style without a photo shows its name on a striped panel |
 | `lookGroups`, `looks` | The style catalogue: groups, and for each style its explanation (`d`), how to ask for it (`ask`), who it suits (`suits`), how to style it (`how`), touch-up interval (`weeks`), photo with credit, and the settings "Try it" loads into the Fade Lab |
+| `looks[].fit` | What the style finder matches on: face shapes, hair types, effort (0 = under a minute, 1 = about five, 2 = ten or more) and vibe (`classic`, `modern`, `bold`). Styles without `fit` are left out of the finder |
+| `ritual` | The steps of the Ritual section (minute, name and description in sq/en) and the service it books (`service`, an id from `services`) |
 | `photos.gallery` | Put photos in `assets/img/` and list them. They appear under the lookbook |
 
 Empty fields are hidden automatically. Page text lives in `index.html` (Albanian) and `js/i18n.js` (English).
@@ -55,8 +61,9 @@ js/config.js      shop details, prices, hours
 js/i18n.js        English text + runtime strings
 js/main.js        main page
 js/book.js        booking page
+sw.js             service worker: offline copies and "install as app"
 assets/           favicon, app icons, share image, photos
-site.webmanifest  name and icons for "Add to Home Screen"
+site.webmanifest  name, icons and shortcuts for "Install as an app"
 robots.txt, sitemap.xml   for search engines
 presentation/     the PDF presentation's source and build script
 prezantimi.pdf    the presentation (Albanian)
@@ -70,4 +77,4 @@ An Albanian PDF presentation of the site is published at https://ariongj.github.
 
 Open the site through any static server, e.g. `python3 -m http.server`, then visit http://localhost:8000.
 
-**GitHub Pages:** in the repository go to Settings → Pages. Under "Build and deployment", choose "Deploy from a branch", pick the branch and the `/ (root)` folder, and save. The site appears at `https://ariongj.github.io/barber/` after a minute. `.nojekyll` is included so files are served as-is. If the site ends up on another address (for example a custom domain), update the `canonical` and `og:` URLs at the top of `index.html` and `book.html`, the addresses in `robots.txt` and `sitemap.xml`, and the `/barber/` folder name in the small script at the top of `404.html`.
+**GitHub Pages:** in the repository go to Settings → Pages. Under "Build and deployment", choose "Deploy from a branch", pick the branch and the `/ (root)` folder, and save. The site appears at `https://ariongj.github.io/barber/` after a minute. `.nojekyll` is included so files are served as-is. After a large update, change `CACHE` at the top of `sw.js` (for example to `prive-v2`) so returning visitors drop their old offline copies; the site always loads fresh from the network when it can, so this only affects offline use. If the site ends up on another address (for example a custom domain), update the `canonical` and `og:` URLs at the top of `index.html` and `book.html`, the addresses in `robots.txt` and `sitemap.xml`, and the `/barber/` folder name in the small script at the top of `404.html`.

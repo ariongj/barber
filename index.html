@@ -21,9 +21,9 @@
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
   <link rel="apple-touch-icon" href="assets/icon-180.png" />
   <link rel="manifest" href="site.webmanifest" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" crossorigin />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800;900&family=Instrument+Serif:ital@0;1&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800;900&family=Instrument+Serif:ital@0;1&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" crossorigin />
   <link rel="stylesheet" href="css/styles.css" />
 </head>
 <body class="is-loading">
@@ -48,9 +48,11 @@
       <nav class="nav" id="nav" aria-label="Kryesore">
         <a href="#lab"><span>Fade Lab</span></a>
         <a href="#lookbook"><span data-i18n="nav.looks">Stilet</span></a>
+        <a href="#finder"><span data-i18n="nav.finder">Gjej stilin</span></a>
         <a href="#menu"><span data-i18n="nav.menu">Çmimet</span></a>
         <a href="#visit"><span data-i18n="nav.visit">Vizito</span></a>
         <a class="btn btn--red nav__cta" href="book.html" data-i18n="cta.book">Rezervo termin</a>
+        <button type="button" class="nav__install js-install" hidden><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg><span data-i18n="app.install">Instaloje si aplikacion</span></button>
       </nav>
       <div class="header__tools">
         <span class="status" id="statusHeader"><i></i><span></span></span>
@@ -212,12 +214,44 @@
       </div>
     </section>
 
+
+    <!-- Style finder: four questions, three cuts that suit you -->
+    <section class="finder" id="finder" aria-labelledby="finderTitle">
+      <div class="container">
+        <div class="section-head">
+          <p class="kicker reveal"><span class="kicker__n">03</span><span data-i18n="finder.kicker">Gjej stilin</span></p>
+          <h2 id="finderTitle" class="h2 reveal" data-i18n-html="finder.title">Cili stil <em>të shkon?</em></h2>
+          <p class="section-head__lead reveal" data-i18n="finder.lead">Katër pyetje, gjysmë minute. Të tregojmë tre prerjet që i shkojnë fytyrës, flokëve dhe mëngjeseve të tua.</p>
+        </div>
+        <div class="quiz reveal" id="quiz"></div>
+      </div>
+    </section>
+
+    <!-- The Privé Ritual: scroll through the signature 75-minute visit -->
+    <section class="ritual" id="ritual" aria-labelledby="ritualTitle">
+      <div class="ritual__pin">
+        <div class="container ritual__grid">
+          <div class="ritual__head">
+            <p class="kicker"><span class="kicker__n">04</span><span data-i18n="ritual.kicker">Rituali</span></p>
+            <h2 id="ritualTitle" class="h2" data-i18n-html="ritual.title">Ora <em>jote.</em></h2>
+            <p class="ritual__lead" id="ritualLead"></p>
+            <a class="btn btn--red btn--lg ritual__cta" id="ritualBook" href="book.html" data-magnetic><span id="ritualCta"></span><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          </div>
+          <div class="ritual__clock" aria-hidden="true">
+            <svg viewBox="0 0 240 240"><circle class="ritual__track" cx="120" cy="120" r="104"/><circle class="ritual__arc" id="ritualArc" cx="120" cy="120" r="104"/><g id="ritualTicks"></g></svg>
+            <div class="ritual__read"><b id="ritualMin">00</b><small id="ritualOf"></small></div>
+          </div>
+          <ol class="ritual__steps" id="ritualSteps"></ol>
+        </div>
+      </div>
+    </section>
+
     <!-- Menu -->
     <section class="menu" id="menu" aria-labelledby="menuTitle">
       <div class="container">
         <div class="section-head section-head--row">
           <div>
-            <p class="kicker reveal"><span class="kicker__n">03</span><span data-i18n="menu.kicker">Çmimet</span></p>
+            <p class="kicker reveal"><span class="kicker__n">05</span><span data-i18n="menu.kicker">Çmimet</span></p>
             <h2 id="menuTitle" class="h2 reveal" data-i18n-html="menu.title">Menuja <em>e plotë</em></h2>
           </div>
           <div class="tabs reveal" role="tablist" aria-label="Kategoritë" id="menuTabs"></div>
@@ -232,7 +266,7 @@
     <section class="visit" id="visit" aria-labelledby="visitTitle">
       <div class="container">
         <div class="section-head">
-          <p class="kicker reveal"><span class="kicker__n">04</span><span data-i18n="visit.kicker">Vizito</span></p>
+          <p class="kicker reveal"><span class="kicker__n">06</span><span data-i18n="visit.kicker">Vizito</span></p>
           <h2 id="visitTitle" class="h2 reveal" data-i18n-html="visit.title">Orari <em>&amp; lokacioni</em></h2>
         </div>
         <div class="visit__grid">
@@ -269,10 +303,12 @@
       <nav class="footer__nav" aria-label="Footer">
         <a href="#lab">Fade Lab</a>
         <a href="#lookbook" data-i18n="nav.looks">Stilet</a>
+        <a href="#finder" data-i18n="nav.finder">Gjej stilin</a>
         <a href="#menu" data-i18n="nav.menu">Çmimet</a>
         <a href="#visit" data-i18n="nav.visit">Vizito</a>
         <a class="js-ig" href="https://www.instagram.com/privehairstudioks/" target="_blank" rel="noopener">Instagram ↗</a>
       </nav>
+      <button type="button" class="footer__install js-install" hidden><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg><span data-i18n="app.install">Instaloje si aplikacion</span></button>
       <p class="concept-tag js-concept" hidden></p>
       <p class="footer__copy">© <span id="year">2026</span> Privé Hair Studio</p>
     </div>
