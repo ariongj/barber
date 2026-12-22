@@ -129,6 +129,17 @@
   const hero = $(".hero");
   let curtain = true;
 
+  // Where the scroll-driven sections sit in the page. Measured when the page changes size, so the
+  // scroll handler only does arithmetic with scrollY and never asks the browser for a fresh layout.
+  // viewY is the scroll position the scroll handler last saw, and viewH() the window height from the last
+  // measure: reading scrollY or innerHeight right after the page changes (a language switch, say) would
+  // force a whole layout just to get the same numbers.
+  const geo = { ok: false };
+  let viewY = scrollY;
+  const pageTop = (el) => { let y = 0; for (let n = el; n; n = n.offsetParent) y += n.offsetTop; return y; };
+  const topOf = (key, el) => (geo.ok ? geo[key] - viewY : el.getBoundingClientRect().top);
+  const viewH = () => (geo.ok ? geo.vh : innerHeight);
+
   function openHero() {
     hero.classList.add("is-open");
     // drop the curtain panels from the page once they have lifted
@@ -176,9 +187,10 @@
   }
   function updateManifesto() {
     if (!mWords.length) return;
-    const r = manifesto.getBoundingClientRect();
-    const vh = innerHeight;
-    const p = clamp((vh * 0.85 - r.top) / (r.height + vh * 0.3), 0, 1);
+    const top = topOf("manTop", manifesto);
+    const height = geo.ok ? geo.manH : manifesto.offsetHeight;
+    const vh = viewH();
+    const p = clamp((vh * 0.85 - top) / (height + vh * 0.3), 0, 1);
     const n = Math.round(p * mWords.length);
     if (n === mLit) return;
     const [a, b] = n > mLit ? [mLit, n] : [n, mLit];
@@ -235,21 +247,29 @@
     requestAnimationFrame(step);
   }
 
+  // write text only when it differs, so dragging the slider doesn't re-lay out what stayed the same
+  const setText = (el, text) => { if (el && el.textContent !== text) el.textContent = text; };
+  let linesKey = "";
+
   function updateLab(changed) {
-    $("#labTag").textContent = labSummary();
+    setText($("#labTag"), labSummary());
     updateLabPhoto(changed);
-    $("#labTopOut").textContent = lab.top + " mm";
+    setText($("#labTopOut"), lab.top + " mm");
     const range = $("#labTop");
-    range.value = lab.top;
+    if (range.value !== String(lab.top)) range.value = lab.top;
     range.style.setProperty("--p", (lab.top / 80) * 100 + "%");
 
     const q = quote(lab);
-    const prevLabels = new Set($$("#labLines li").map((li) => li.dataset.k));
-    $("#labLines").innerHTML = q.lines.map((l) =>
-      `<li data-k="${esc(l.label)}"${changed && !prevLabels.has(l.label) ? ' class="is-new"' : ""}><span>${esc(l.label)}</span><span>${price(l.price)}</span></li>`).join("");
-    animateNumber($("#labPrice"), shownPrice, q.price);
+    const key = lang + "|" + q.lines.map((l) => l.label + ":" + l.price).join("|");
+    if (key !== linesKey) {
+      linesKey = key;
+      const prevLabels = new Set($$("#labLines li").map((li) => li.dataset.k));
+      $("#labLines").innerHTML = q.lines.map((l) =>
+        `<li data-k="${esc(l.label)}"${changed && !prevLabels.has(l.label) ? ' class="is-new"' : ""}><span>${esc(l.label)}</span><span>${price(l.price)}</span></li>`).join("");
+    }
+    if (q.price !== shownPrice) animateNumber($("#labPrice"), shownPrice, q.price);
     shownPrice = q.price;
-    $("#labMin").textContent = `${q.min} ${t("min")}`;
+    setText($("#labMin"), `${q.min} ${t("min")}`);
 
   }
 
@@ -290,7 +310,7 @@
     const info = labPhotoInfo[lab.fade] || {};
     const fade = L.fades.find((f) => f.id === lab.fade);
     const cap = $("#labCaption");
-    $("b", cap).textContent = local(fade);
+    setText($("b", cap), local(fade));
     if (changed) {
       cap.classList.remove("is-swap");
       void cap.offsetWidth;
@@ -298,7 +318,7 @@
     }
     const credit = $("#labCredit");
     credit.hidden = !info.credit;
-    credit.textContent = info.credit ? "· " + info.credit : "";
+    setText(credit, info.credit ? "· " + info.credit : "");
     if (info.href) credit.href = info.href; else credit.removeAttribute("href");
 
     currentPhoto = info.src || "";
@@ -467,18 +487,49 @@
   /* ---------- the moving catalogue: an endless, full-width loop ---------- */
   const rail = $("#looksRail");
   const marquee = { x: 0, setW: 0, step: 320, speed: 0, vel: 0, drag: null, tween: null, inView: false, hover: false, holdUntil: 0, raf: 0, last: 0, count: 0 };
+  // While the strip just cruises, a compositor animation moves it (no work for the page each frame).
+  // Any touch, hover, arrow or filter takes it back to the script, which eases and hands it over again.
+  let cruise = null;
+  function startCruise(speed) {
+    const w = marquee.setW;
+    if (cruise || !w || !rail.animate) return false;
+    wrapMarquee();
+    const from = marquee.x + w; // between -w and 0, so a full loop never runs past the copies
+    const dur = (w / speed) * 1000;
+    const anim = rail.animate([{ transform: `translate3d(${from.toFixed(2)}px, 0, 0)` }, { transform: `translate3d(${(from - w).toFixed(2)}px, 0, 0)` }],
+      { duration: dur, iterations: Infinity });
+    cruise = { anim, from, w, dur };
+    return true;
+  }
+  function stopCruise() {
+    if (!cruise) return;
+    const { anim, from, w, dur } = cruise;
+    const t = ((anim.currentTime || 0) % dur) / dur;
+    marquee.x = from - w * t;
+    wrapMarquee();
+    applyMarquee();
+    anim.cancel();
+    cruise = null;
+  }
 
   function renderLooks() {
+    stopCruise();
     renderLookFilters();
     const looks = visibleLooks();
     marquee.count = looks.length;
     const one = looks.map((l) => lookCard(l, false)).join("");
     const copyHtml = looks.map((l) => lookCard(l, true)).join("");
-    rail.innerHTML = one;
-    // enough copies that the loop never shows a gap, even on wide screens
-    const track = $("#looksTrack");
-    const setW = rail.scrollWidth + 18;
-    const copies = Math.max(3, Math.ceil((track.clientWidth * 3) / Math.max(setW, 1)));
+    // enough copies that the loop never shows a gap, even on wide screens. Cards are all the same width,
+    // so once the strip has been measured at this window width the count is simple arithmetic; only the
+    // first render (and one after a resize) lays a set out first to measure it.
+    let copies;
+    if (marquee.step && marquee.trackW) {
+      copies = Math.max(3, Math.ceil((marquee.trackW * 3) / Math.max(looks.length * marquee.step, 1)));
+    } else {
+      rail.innerHTML = one;
+      const setW = rail.scrollWidth + 18;
+      copies = Math.max(3, Math.ceil(($("#looksTrack").clientWidth * 3) / Math.max(setW, 1)));
+    }
     rail.innerHTML = one + copyHtml.repeat(copies - 1);
     measureMarquee();
     // start mid-flow: the first card slightly cut at the left edge, cards filling the width
@@ -493,7 +544,7 @@
     if (C.photos.gallery.length) {
       photos.hidden = false;
       photos.innerHTML = `<h3>${esc(t("photosTitle"))}</h3><div class="photos__grid">${C.photos.gallery.map((src, i) =>
-        `<a class="shot" href="${igUrl}" target="_blank" rel="noopener"><img src="${esc(src)}" alt="${esc(C.name)} · ${i + 1}" loading="lazy" /></a>`).join("")}</div>`;
+        `<a class="shot" href="${igUrl}" target="_blank" rel="noopener"><img src="${esc(src)}" alt="${esc(C.name)} · ${i + 1}" loading="lazy" decoding="async" /></a>`).join("")}</div>`;
     }
   }
 
@@ -502,6 +553,7 @@
     const n = marquee.count;
     marquee.setW = kids[n] ? kids[n].offsetLeft - kids[0].offsetLeft : rail.scrollWidth;
     marquee.step = kids[1] ? kids[1].offsetLeft - kids[0].offsetLeft : 320;
+    marquee.trackW = $("#looksTrack").clientWidth; // free here: the reads above already laid the strip out
   }
 
   // keep the visible part inside the copies; returns how far it jumped
@@ -544,6 +596,7 @@
     if (!l) return;
     if (!sheetId) sheetReturn = document.activeElement;
     sheetId = id;
+    marquee.kick?.(); // the strip eases to a stop behind the guide
     const list = visibleLooks();
     const pos = list.indexOf(l);
     const ph = photoOf(l.photo);
@@ -552,7 +605,7 @@
     $("#sheetPanel").innerHTML = `
       <button type="button" class="sheet__close" data-close aria-label="${esc(t("close"))}">×</button>
       <div class="sheet__media">
-        ${ph.src ? `<img src="${esc(ph.src)}" alt="${esc(local(l))}" />` : placeholder(l)}
+        ${ph.src ? `<img src="${esc(ph.src)}" alt="${esc(local(l))}" decoding="async" />` : placeholder(l)}
         ${group ? `<span class="look__group">${esc(local(group))}</span>` : ""}
         ${ph.credit ? `<a class="look__credit" href="${esc(ph.href || ph.src)}" target="_blank" rel="noopener">${esc(ph.credit)}</a>` : ""}
       </div>
@@ -592,6 +645,7 @@
     const sheet = $("#sheet");
     if (sheet.hidden) return;
     sheetId = null;
+    marquee.kick?.();
     sheet.classList.remove("is-on");
     document.body.classList.remove("sheet-open");
     setTimeout(() => { if (!sheetId) sheet.hidden = true; }, 300);
@@ -686,6 +740,7 @@
 
     // arrows and keys glide one card
     const glide = (dir) => {
+      stopCruise();
       m.vel = 0;
       m.tween = { from: m.x, to: m.x - dir * m.step, t0: performance.now(), dur: 650 };
       m.holdUntil = Date.now() + 3500;
@@ -701,6 +756,7 @@
     // drag (mouse) and swipe (touch); vertical swipes still scroll the page
     track.addEventListener("pointerdown", (e) => {
       if (e.button !== 0) return;
+      stopCruise();
       m.tween = null;
       m.vel = 0;
       m.drag = { id: e.pointerId, x0: e.clientX, start: m.x, lx: e.clientX, lt: performance.now(), v: 0, moved: false };
@@ -740,10 +796,10 @@
     window.addEventListener("pointercancel", release);
 
     if (finePointer) {
-      track.addEventListener("mouseenter", () => { m.hover = true; });
+      track.addEventListener("mouseenter", () => { m.hover = true; kick(); });
       track.addEventListener("mouseleave", () => { m.hover = false; kick(); });
     }
-    track.addEventListener("focusin", () => { m.hover = true; });
+    track.addEventListener("focusin", () => { m.hover = true; kick(); });
     track.addEventListener("focusout", () => { m.hover = false; kick(); });
 
     function frame(now) {
@@ -770,11 +826,17 @@
       if (shift && m.tween) { m.tween.from += shift; m.tween.to += shift; }
       applyMarquee();
 
+      // settled at cruising speed: hand the movement to the compositor and stop the loop
+      if (want && !m.tween && !m.vel && !m.drag && Math.abs(m.speed - want) < 0.5 && m.inView && !document.hidden) {
+        m.speed = want;
+        if (startCruise(want)) { m.last = 0; return; }
+      }
       const busy = m.tween || m.vel || m.drag || m.speed > 0.5 || want;
       if (m.inView && !document.hidden && busy) m.raf = requestAnimationFrame(frame);
       else m.last = 0;
     }
     function kick() {
+      stopCruise();
       if (!m.raf && m.inView && !document.hidden) {
         m.last = 0;
         m.raf = requestAnimationFrame(frame);
@@ -794,6 +856,7 @@
       rt = setTimeout(() => {
         if (Math.abs(innerWidth - rw) < 2) return;
         rw = innerWidth;
+        marquee.step = 0; // cards change width with the window: measure afresh
         renderLooks();
         kick();
       }, 200);
@@ -1110,13 +1173,40 @@
     $("#ritualArc").style.strokeDasharray = RARC.toFixed(2);
     ritualMinShown = -1;
     updateRitual(true);
+    sizeRitualSoon();
   }
+
+  // While pinned, the steps area keeps the height of the list's tallest state (the longest description open),
+  // so opening the next step never makes the heading and the clock jump to re-centre.
+  function sizeRitualSteps() {
+    const list = $("#ritualSteps");
+    const box = list && list.parentElement;
+    if (!box) return;
+    box.style.height = "";
+    if (!pinRitual) return;
+    const ds = $$(".rstep__d", list);
+    if (!ds.length) return;
+    const open = ds.reduce((sum, d) => sum + d.offsetHeight + (parseFloat(getComputedStyle(d).marginTop) || 0), 0);
+    const tallest = Math.max(...ds.map((d) => d.scrollHeight));
+    // a fixed height: while one step closes and the next opens, the list may briefly run past it without moving anything
+    box.style.height = Math.ceil(list.offsetHeight - open + tallest + 8) + "px";
+  }
+  // measure after the frame has rendered, when reading sizes is cheap
+  let sizeRitualT = 0;
+  function sizeRitualSoon() {
+    clearTimeout(sizeRitualT);
+    requestAnimationFrame(() => { sizeRitualT = setTimeout(sizeRitualSteps, 0); });
+  }
+  if (document.fonts) document.fonts.ready.then(sizeRitualSoon);
+  let ritualW = innerWidth;
+  window.addEventListener("resize", () => { if (Math.abs(innerWidth - ritualW) > 1) { ritualW = innerWidth; sizeRitualSoon(); } }, { passive: true });
 
   function updateRitual(force) {
     let minute = RT;
     if (pinRitual) {
-      const r = ritual.getBoundingClientRect();
-      const p = clamp(-r.top / Math.max(1, r.height - innerHeight), 0, 1);
+      const top = topOf("ritTop", ritual);
+      const height = geo.ok ? geo.ritH : ritual.offsetHeight;
+      const p = clamp(-top / Math.max(1, height - viewH()), 0, 1);
       minute = Math.round(clamp(p / 0.9, 0, 1) * RT);
     }
     if (minute === ritualMinShown && !force) return;
@@ -1186,11 +1276,16 @@
   const poleFill = $("#poleFill");
   const ticker = $("#ticker");
   const finaleWord = $(".finale__word");
-  let lastY = scrollY, velocity = 0, tickX = 0, tickerOn = false, tickerRunning = false;
+  let lastY = scrollY, velocity = 0, tickerOn = false;
   let heroH = hero.offsetHeight, maxScroll = 1, manifestoOn = false, finaleOn = false, headerHidden = false, poleOn = false;
   const measure = () => {
     heroH = hero.offsetHeight;
-    maxScroll = Math.max(1, document.documentElement.scrollHeight - innerHeight);
+    geo.vh = innerHeight;
+    maxScroll = Math.max(1, document.documentElement.scrollHeight - geo.vh);
+    geo.manTop = pageTop(manifesto); geo.manH = manifesto.offsetHeight;
+    geo.ritTop = pageTop(ritual); geo.ritH = ritual.offsetHeight;
+    geo.finTop = pageTop(finaleWord);
+    geo.ok = true;
   };
   window.addEventListener("resize", () => { measure(); onScroll(); }, { passive: true });
   window.addEventListener("load", measure);
@@ -1200,9 +1295,9 @@
     // reads
     const y = scrollY;
     const dy = y - lastY;
-    lastY = y;
-    velocity += dy;
-    const fr = finaleOn ? finaleWord.getBoundingClientRect() : null;
+    lastY = viewY = y;
+    velocity = tickerOn ? velocity + dy : 0;
+    const frTop = finaleOn ? topOf("finTop", finaleWord) : null;
     if (manifestoOn) updateManifesto();
     if (ritualOn && pinRitual) updateRitual();
 
@@ -1217,7 +1312,7 @@
     const on = y > heroH * 0.5;
     if (on !== poleOn) { poleOn = on; pole.classList.toggle("is-on", on); }
 
-    if (fr) finaleWord.style.transform = `translate3d(0, ${(fr.top - innerHeight) * -0.12}px, 0)`;
+    if (frTop !== null) finaleWord.style.transform = `translate3d(0, ${((frTop - innerHeight) * -0.107).toFixed(1)}px, 0)`; // same drift as before
     if (tickerOn) startTicker();
   }
   let scrollRaf = 0;
@@ -1226,29 +1321,41 @@
     scrollRaf = requestAnimationFrame(() => { scrollRaf = 0; onScroll(); });
   }, { passive: true });
 
-  let tickerHalf = 0;
-  function startTicker() {
-    if (tickerRunning || reduceMotion || !tickerOn) return;
-    tickerRunning = true;
-    tickerHalf = ticker.scrollWidth / 2;
-    requestAnimationFrame(tickerLoop);
+  // The ticker drifts on its own as a compositor animation, so it costs the page nothing while
+  // nobody scrolls. Scrolling only changes its speed and lean, for as long as the scroll lasts.
+  const TICK_SPEED = 42; // px per second at rest
+  let tickAnim = null, boostRaf = 0, tickSkew = 0;
+  function makeTicker() {
+    if (reduceMotion || !ticker.animate) return;
+    const half = ticker.scrollWidth / 2; // the words are written twice, so half the strip is one loop
+    if (!half) return;
+    const rate = tickAnim ? tickAnim.playbackRate : 1;
+    const t = tickAnim ? tickAnim.currentTime : 0;
+    tickAnim?.cancel();
+    tickAnim = ticker.animate([{ translate: "0 0" }, { translate: "-50% 0" }], { duration: (half / TICK_SPEED) * 1000, iterations: Infinity });
+    tickAnim.playbackRate = rate;
+    if (t) tickAnim.currentTime = t % ((half / TICK_SPEED) * 1000);
+    if (!tickerOn) tickAnim.pause();
   }
-  function tickerLoop() {
-    if (!tickerOn) { tickerRunning = false; return; }
-    {
-      velocity *= 0.9;
-      const boost = clamp(Math.abs(velocity) * 0.06, 0, 8);
-      const dir = velocity < -2 ? -1 : 1;
-      tickX -= (0.7 + boost) * dir;
-      const half = tickerHalf;
-      if (half) {
-        if (-tickX >= half) tickX += half;
-        if (tickX > 0) tickX -= half;
-      }
-      const skew = clamp(velocity * 0.04, -8, 8);
-      ticker.style.transform = `translate3d(${tickX}px, 0, 0) skewX(${-skew.toFixed(2)}deg)`;
-    }
-    requestAnimationFrame(tickerLoop);
+  function startTicker() {
+    if (!tickAnim) return;
+    if (tickerOn) { if (tickAnim.playState !== "running") tickAnim.play(); if (Math.abs(velocity) > 2 && !boostRaf) boostRaf = requestAnimationFrame(tickerBoost); }
+    else { tickAnim.pause(); }
+  }
+  // runs only while a scroll is speeding the ticker up, then stops
+  function tickerBoost() {
+    boostRaf = 0;
+    if (!tickAnim) return;
+    velocity *= 0.9;
+    const settled = Math.abs(velocity) < 0.5;
+    if (settled) velocity = 0;
+    const boost = clamp(Math.abs(velocity) * 0.06, 0, 8);
+    const dir = velocity < -2 ? -1 : 1;
+    const rate = Math.round(((0.7 + boost) / 0.7) * dir * 20) / 20;
+    if (rate !== tickAnim.playbackRate) tickAnim.playbackRate = rate;
+    const skew = Math.round(clamp(velocity * 0.04, -8, 8) * 10) / 10;
+    if (skew !== tickSkew) { tickSkew = skew; ticker.style.transform = skew ? `skewX(${-skew}deg)` : ""; }
+    if (!settled && tickerOn) boostRaf = requestAnimationFrame(tickerBoost);
   }
 
   /* ======================================================================
@@ -1283,6 +1390,8 @@
     }, { rootMargin: "-45% 0px -50% 0px" });
     ["lab", "lookbook", "finder", "menu", "visit"].forEach((id) => spy.observe(document.getElementById(id)));
 
+    makeTicker();
+    if (document.fonts) document.fonts.ready.then(makeTicker); // the loop length depends on the font
     new IntersectionObserver(([e]) => { tickerOn = e.isIntersecting; startTicker(); }).observe($(".ticker"));
     new IntersectionObserver(([e]) => { manifestoOn = e.isIntersecting; if (manifestoOn) updateManifesto(); }).observe(manifesto);
     new IntersectionObserver(([e]) => { finaleOn = e.isIntersecting; }).observe(finaleWord);

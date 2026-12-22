@@ -16,6 +16,7 @@ A fast, single-page site with no build step and no dependencies. It is in **Alba
   - Otherwise the message is copied and Instagram DMs open (`ig.me/m/privehairstudioks`), so booking works with only the Instagram account.
   - "Add to calendar" downloads the appointment as an `.ics` file (in the studio's time zone, with a reminder two hours before), which phones open straight into their calendar.
 - **Works like an app.** On phones the site can be installed to the home screen (an "Install as an app" button appears where the browser offers it), and a small service worker (`sw.js`) keeps the pages it has seen so they open without a connection. Moving between the site and the booking page uses a smooth page transition in browsers that support it.
+- **Built to stay smooth.** The moving parts (the ticker, the catalogue strip, the status light) run as GPU animations, so a page left open costs the phone almost nothing. Scroll effects use positions measured once instead of re-reading the layout on every frame, and nothing on the page jumps while it loads or scrolls.
 - **Hours dial.** A 24-hour clock shows each day's opening hours and the current time in Kosovo. The header shows whether the studio is open right now.
 - Smaller touches: a spinning barber-pole logo, a barber-pole scroll indicator, a ticker that speeds up as you scroll, a manifesto that lights up word by word, and magnetic buttons.
 
