@@ -1403,14 +1403,17 @@
   const poleFill = $("#poleFill");
   const ticker = $("#ticker");
   const finaleWord = $(".finale__word");
-  // The striped copy of the name rises into the outline between the moment the word comes into view
-  // and the very end of the page, so it is always full when the visitor gets to the bottom.
+  // The striped copy of the name rises into the outline from the moment the word comes into view until
+  // the whole word sits in the upper part of the screen (or the page ends, if that comes first), so it is
+  // full while it is still in view, even on phones where the footer below is taller than the screen.
   const finFill = $(".finale__fill"), finText = $(".finale__fill > span");
   let finShown = -1;
   function updateFinale() {
     if (reduceMotion || !finFill) return;
-    const start = (geo.ok ? geo.finTop : pageTop(finaleWord)) - viewH() * 0.85;
-    const p = maxScroll - start < 1 ? 1 : clamp((viewY - start) / (maxScroll - start), 0, 1);
+    const top = geo.ok ? geo.finTop : pageTop(finaleWord), h = geo.ok ? geo.finH : finaleWord.offsetHeight;
+    const start = top - viewH() * 0.85;
+    const end = Math.min(maxScroll, top + h - viewH() * 0.7);
+    const p = end - start < 1 ? 1 : clamp((viewY - start) / (end - start), 0, 1);
     const left = Math.round((1 - p) * 1000) / 10; // percent still empty, in 0.1 steps
     if (left === finShown) return;
     finShown = left;
@@ -1425,7 +1428,7 @@
     maxScroll = Math.max(1, document.documentElement.scrollHeight - geo.vh);
     geo.manTop = pageTop(manifesto); geo.manH = manifesto.offsetHeight;
     geo.ritTop = pageTop(ritual); geo.ritH = ritual.offsetHeight;
-    geo.finTop = pageTop(finaleWord);
+    geo.finTop = pageTop(finaleWord); geo.finH = finaleWord.offsetHeight;
     geo.ok = true;
   };
   window.addEventListener("resize", () => { measure(); onScroll(); }, { passive: true });
