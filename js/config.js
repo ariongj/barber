@@ -43,24 +43,26 @@ window.PRIVE = {
     beard:    { sq: "Mjekra",   en: "Beard" },
     packages: { sq: "Paketat",  en: "Packages" }
   },
+  // `look` (optional) names a style from the catalogue below: on a computer, hovering the service
+  // on the price list shows that style's photo next to the cursor.
   services: [
-    { id: "classic",  cat: "hair",  price: 7,  min: 30, sq: "Prerje klasike", en: "Classic cut",
+    { id: "classic",  cat: "hair", look: "taper",  price: 7,  min: 30, sq: "Prerje klasike", en: "Classic cut",
       d: { sq: "Makinë dhe gërshërë, larje dhe stilim në fund.", en: "Clippers and scissors, finished with a wash and style." } },
-    { id: "fade",     cat: "hair",  price: 8,  min: 40, sq: "Fade / Skin fade", en: "Fade / Skin fade",
+    { id: "fade",     cat: "hair", look: "mid",  price: 8,  min: 40, sq: "Fade / Skin fade", en: "Fade / Skin fade",
       d: { sq: "Kalim i butë deri në lëkurë, konture të pastra.", en: "Seamless blend down to the skin, crisp outlines." } },
     { id: "scissor",  cat: "hair",  price: 10, min: 45, sq: "Prerje me gërshërë", en: "Scissor cut",
       d: { sq: "Për flokë më të gjata dhe forma me teksturë.", en: "For longer hair and textured shapes." } },
     { id: "kids",     cat: "hair",  price: 5,  min: 25, sq: "Prerje për fëmijë", en: "Kids' cut",
       d: { sq: "Deri në 12 vjeç.", en: "Up to 12 years old." } },
-    { id: "beard",    cat: "beard", price: 4,  min: 20, sq: "Rregullim mjekre", en: "Beard trim & shape",
+    { id: "beard",    cat: "beard", look: "fullbeard", price: 4,  min: 20, sq: "Rregullim mjekre", en: "Beard trim & shape",
       d: { sq: "Formë, gjatësi dhe konture me brisk.", en: "Shape, length and razor-lined edges." } },
-    { id: "shave",    cat: "beard", price: 6,  min: 30, sq: "Rruajtje me peshqir të nxehtë", en: "Hot towel shave",
+    { id: "shave",    cat: "beard", look: "shave", price: 6,  min: 30, sq: "Rruajtje me peshqir të nxehtë", en: "Hot towel shave",
       d: { sq: "Rruajtje klasike me brisk, peshqir i nxehtë dhe balsam.", en: "Classic straight-razor shave, hot towel and balm." } },
-    { id: "lineup",   cat: "beard", price: 3,  min: 15, sq: "Konturim", en: "Line-up",
+    { id: "lineup",   cat: "beard", look: "skin", price: 3,  min: 15, sq: "Konturim", en: "Line-up",
       d: { sq: "Rifreskim i kontureve mes dy prerjeve.", en: "Fresh edges between cuts." } },
-    { id: "combo",    cat: "packages", price: 11, min: 50, sq: "Prerje + mjekër", en: "Cut + beard",
+    { id: "combo",    cat: "packages", look: "fullbeard", price: 11, min: 50, sq: "Prerje + mjekër", en: "Cut + beard",
       d: { sq: "Prerja që zgjedh plus rregullim i plotë i mjekrës.", en: "Any haircut plus a full beard trim." } },
-    { id: "ritual",   cat: "packages", price: 18, min: 75, sq: "Privé Ritual", en: "Privé Ritual",
+    { id: "ritual",   cat: "packages", look: "shave", price: 18, min: 75, sq: "Privé Ritual", en: "Privé Ritual",
       d: { sq: "Prerje, mjekër, peshqir i nxehtë, maskë fytyre dhe stilim.", en: "Cut, beard, hot towel, face mask and styling." }, featured: true }
   ],
 

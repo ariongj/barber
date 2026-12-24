@@ -875,7 +875,7 @@
     const items = C.services.filter((s) => menuCat === "all" || s.cat === menuCat);
     $("#menuList").innerHTML = items.map((s) => {
       const n = C.services.indexOf(s) + 1;
-      return `<li class="row">
+      return `<li class="row" data-id="${s.id}">
         <span class="row__n">${String(n).padStart(2, "0")}</span>
         <div>
           <h3 class="row__name">${esc(local(s))}${s.featured ? `<span class="tag">${esc(t("signature"))}</span>` : ""}</h3>
@@ -900,6 +900,58 @@
     const b = e.target.closest(".row") && $("[data-book]", e.target.closest(".row"));
     if (b) goBook(bookUrl({ s: b.dataset.book }));
   });
+
+  // On a computer, hovering a service shows the photo of the catalogue style it maps to, next to
+  // the cursor. It trails the cursor slightly and leans with its speed; the loop runs only while
+  // the photo is still catching up, so a resting cursor costs nothing.
+  if (finePointer) {
+    const peek = $("#mpeek"), img = $("img", peek), list = $("#menuList");
+    const W = 240, H = 300, GAP = 36;
+    let tx = 0, ty = 0, x = 0, y = 0, tilt = 0, raf = 0, shown = "", warmed = false;
+    const photoFor = (id) => {
+      const s = C.services.find((v) => v.id === id);
+      const l = s && s.look && lookById(s.look);
+      const ph = l && photoOf(l.photo);
+      return ph && ph.src ? { ...ph, label: local(l) } : null;
+    };
+    const putPeek = () => {
+      peek.style.transform = `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0) rotate(${tilt.toFixed(2)}deg)`;
+    };
+    const step = () => {
+      raf = 0;
+      const dx = tx - x, dy = ty - y;
+      if (reduceMotion) { x = tx; y = ty; tilt = 0; putPeek(); return; }
+      x += dx * 0.18; y += dy * 0.18;
+      tilt = clamp(dx * 0.04, -7, 7);
+      putPeek();
+      if (Math.abs(dx) > 0.4 || Math.abs(dy) > 0.4) raf = requestAnimationFrame(step);
+      else if (tilt) { tilt = 0; putPeek(); }
+    };
+    const aim = (e) => {
+      // beside the cursor, flipping to its left near the right edge, and kept inside the window
+      tx = e.clientX + GAP + W > innerWidth - 12 ? e.clientX - GAP - W : e.clientX + GAP;
+      ty = clamp(e.clientY - H / 2, 12, innerHeight - H - 12);
+    };
+    list.addEventListener("pointermove", (e) => {
+      if (e.pointerType !== "mouse") return;
+      if (!warmed) { warmed = true; C.services.forEach((s) => { const ph = photoFor(s.id); if (ph) new Image().src = ph.src; }); }
+      const row = e.target.closest(".row");
+      const ph = row && photoFor(row.dataset.id);
+      aim(e);
+      if (!ph) { peek.classList.remove("is-on"); shown = ""; return; }
+      if (!peek.classList.contains("is-on")) { x = tx; y = ty; putPeek(); } // appear where the cursor is, not fly in
+      if (shown !== ph.src + lang) {
+        shown = ph.src + lang;
+        img.src = ph.src;
+        $("b", peek).textContent = ph.label;
+        $("small", peek).textContent = ph.credit || "";
+      }
+      peek.classList.add("is-on");
+      if (!raf) raf = requestAnimationFrame(step);
+    });
+    list.addEventListener("pointerleave", () => { peek.classList.remove("is-on"); shown = ""; });
+    window.addEventListener("scroll", () => { if (peek.classList.contains("is-on")) { peek.classList.remove("is-on"); shown = ""; } }, { passive: true });
+  }
 
   /* ======================================================================
      Booking happens on book.html; these build the links that carry the choice
@@ -978,6 +1030,81 @@
     rows.push(row(ICON.ig, "@" + esc(C.instagram), `<a href="${igUrl}" target="_blank" rel="noopener">Instagram ↗</a>`));
     $("#contactList").innerHTML = rows.join("");
     $$(".js-city").forEach((el) => (el.textContent = C.city || t("country")));
+  }
+
+  // Under the closing button: whether the studio is open now, where it is, how to call
+  function renderFinaleFacts() {
+    const st = statusInfo();
+    const items = [`<li><span data-state="${st.state}"><i class="dot"></i>${esc(st.text)}</span></li>`];
+    if (place) items.push(`<li><a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(mapsQuery)}" target="_blank" rel="noopener">${ICON.pin}${esc(place)}</a></li>`);
+    if (C.phone) items.push(`<li><a href="${telHref}">${ICON.phone}${esc(C.phone)}</a></li>`);
+    else items.push(`<li><a href="${igUrl}" target="_blank" rel="noopener">${ICON.ig}@${esc(C.instagram)}</a></li>`);
+    $("#finaleFacts").innerHTML = items.join("");
+  }
+
+  // Footer: contact lines and the week's hours, with days that share hours grouped (Mon–Fri 09:00–20:00)
+  function renderFooter() {
+    const lines = [];
+    if (place) lines.push(`<li>${esc(place)}<small><a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(mapsQuery)}" target="_blank" rel="noopener">${esc(t("directions"))} ↗</a></small></li>`);
+    else lines.push(`<li>${esc(C.city || t("country"))}<small>${esc(t("addressSoon"))}</small></li>`);
+    if (C.phone) lines.push(`<li><a href="${telHref}">${esc(C.phone)}</a><small>${esc(t("callUs"))}</small></li>`);
+    if (waNumber) lines.push(`<li><a href="https://wa.me/${waNumber}" target="_blank" rel="noopener">WhatsApp ↗</a><small>wa.me/${waNumber}</small></li>`);
+    $("#footerContact").innerHTML = lines.join("");
+
+    const today = shopNow().dow;
+    const groups = [];
+    for (const dow of [1, 2, 3, 4, 5, 6, 0]) {
+      const h = C.hours[DAY_KEYS[dow]];
+      const key = h ? h.join("–") : "";
+      const last = groups[groups.length - 1];
+      if (last && last.key === key) last.days.push(dow);
+      else groups.push({ key, days: [dow] });
+    }
+    const short = t("daysShort");
+    $("#footerHours").innerHTML = groups.map((g) => {
+      const days = g.days.length > 1 ? `${short[g.days[0]]}–${short[g.days[g.days.length - 1]]}` : short[g.days[0]];
+      const cls = [g.days.includes(today) ? "is-today" : "", g.key ? "" : "is-off"].filter(Boolean).join(" ");
+      return `<li${cls ? ` class="${cls}"` : ""}><span>${esc(days)}</span><b>${esc(g.key || t("closedDay"))}</b></li>`;
+    }).join("");
+  }
+
+  /* ======================================================================
+     FAQ: answers are built from the same data as the rest of the page, so they
+     stay true when the services, prices, hours or booking channel change
+     ====================================================================== */
+  function faqItems() {
+    const F = t("faq");
+    const svc = (id) => C.services.find((s) => s.id === id);
+    const channel = waNumber ? "WhatsApp" : "Instagram";
+    const items = [{ q: F.appt.q, a: F.appt.a }];
+    items.push({ q: F.how.q, a: waNumber ? F.how.aWa : F.how.aIg, link: ["book.html", F.how.link] });
+    const byTime = [...C.services].sort((a, b) => a.min - b.min);
+    if (byTime.length > 1) {
+      const lo = byTime[0], hi = byTime[byTime.length - 1];
+      items.push({ q: F.long.q, a: fill(F.long.a, { a: lo.min, an: local(lo), b: hi.min, bn: local(hi) }), link: ["#menu", F.long.link] });
+    }
+    const kids = svc("kids");
+    if (kids) items.push({ q: F.kids.q, a: fill(F.kids.a, { n: local(kids), m: kids.min, p: price(kids.price), d: local(kids.d) }) });
+    items.push({ q: F.unsure.q, a: F.unsure.a, link: ["#finder", F.unsure.link] });
+    const weeks = C.looks.filter((l) => l.group === "fade" && l.weeks).map((l) => l.weeks);
+    if (weeks.length) {
+      const lo = Math.min(...weeks), hi = Math.max(...weeks), line = svc("lineup");
+      items.push({ q: F.refresh.q, a: fill(lo === hi ? F.refresh.a1 : F.refresh.a, { a: lo, b: hi }) + (line ? " " + fill(F.refresh.line, { n: local(line).toLowerCase(), p: price(line.price) }) : "") });
+    }
+    items.push({ q: F.price.q, a: F.price.a });
+    items.push({ q: F.change.q, a: fill(F.change.a, { c: channel }) + (C.phone ? " " + fill(F.change.phone, { p: C.phone }) : "") });
+    return items;
+  }
+  function renderFaq() {
+    const list = $("#faqList");
+    const open = $$(".qa", list).findIndex((d) => d.open);
+    list.innerHTML = faqItems().map((it, i) => `<details class="qa" name="faq"${i === (open < 0 && !list.children.length ? 0 : open) ? " open" : ""}>
+        <summary><span>${esc(it.q)}</span><i class="qa__icon" aria-hidden="true"></i></summary>
+        <div class="qa__a"><p>${esc(it.a)}</p>${it.link ? `<a href="${it.link[0]}">${esc(it.link[1])} →</a>` : ""}</div>
+      </details>`).join("");
+    const ask = $("#faqAsk");
+    ask.href = waNumber ? `https://wa.me/${waNumber}` : igDm;
+    ask.innerHTML = `${waNumber ? ICON.wa : ICON.ig}<span>${esc(fill(t("faqAskBtn"), { c: waNumber ? "WhatsApp" : "Instagram" }))}</span>`;
   }
 
   function renderMap() {
@@ -1276,6 +1403,20 @@
   const poleFill = $("#poleFill");
   const ticker = $("#ticker");
   const finaleWord = $(".finale__word");
+  // The striped copy of the name rises into the outline between the moment the word comes into view
+  // and the very end of the page, so it is always full when the visitor gets to the bottom.
+  const finFill = $(".finale__fill"), finText = $(".finale__fill > span");
+  let finShown = -1;
+  function updateFinale() {
+    if (reduceMotion || !finFill) return;
+    const start = (geo.ok ? geo.finTop : pageTop(finaleWord)) - viewH() * 0.85;
+    const p = maxScroll - start < 1 ? 1 : clamp((viewY - start) / (maxScroll - start), 0, 1);
+    const left = Math.round((1 - p) * 1000) / 10; // percent still empty, in 0.1 steps
+    if (left === finShown) return;
+    finShown = left;
+    finFill.style.transform = `translate3d(0, ${left}%, 0)`;
+    finText.style.transform = `translate3d(0, ${-left}%, 0)`;
+  }
   let lastY = scrollY, velocity = 0, tickerOn = false;
   let heroH = hero.offsetHeight, maxScroll = 1, manifestoOn = false, finaleOn = false, headerHidden = false, poleOn = false;
   const measure = () => {
@@ -1297,7 +1438,6 @@
     const dy = y - lastY;
     lastY = viewY = y;
     velocity = tickerOn ? velocity + dy : 0;
-    const frTop = finaleOn ? topOf("finTop", finaleWord) : null;
     if (manifestoOn) updateManifesto();
     if (ritualOn && pinRitual) updateRitual();
 
@@ -1312,7 +1452,7 @@
     const on = y > heroH * 0.5;
     if (on !== poleOn) { poleOn = on; pole.classList.toggle("is-on", on); }
 
-    if (frTop !== null) finaleWord.style.transform = `translate3d(0, ${((frTop - innerHeight) * -0.107).toFixed(1)}px, 0)`; // same drift as before
+    if (finaleOn) updateFinale();
     if (tickerOn) startTicker();
   }
   let scrollRaf = 0;
@@ -1394,7 +1534,7 @@
     if (document.fonts) document.fonts.ready.then(makeTicker); // the loop length depends on the font
     new IntersectionObserver(([e]) => { tickerOn = e.isIntersecting; startTicker(); }).observe($(".ticker"));
     new IntersectionObserver(([e]) => { manifestoOn = e.isIntersecting; if (manifestoOn) updateManifesto(); }).observe(manifesto);
-    new IntersectionObserver(([e]) => { finaleOn = e.isIntersecting; }).observe(finaleWord);
+    new IntersectionObserver(([e]) => { finaleOn = e.isIntersecting; if (finaleOn) updateFinale(); }).observe(finaleWord);
     new IntersectionObserver(([e]) => { ritualOn = e.isIntersecting; if (ritualOn) updateRitual(); }).observe(ritual);
 
     const dock = $("#dock");
@@ -1420,11 +1560,19 @@
       makesOffer: C.services.map((s) => ({ "@type": "Offer", price: s.price, priceCurrency: "EUR", itemOffered: { "@type": "Service", name: s.sq } }))
     };
     if (C.phone && !C.concept) data.telephone = C.phone;
+    const faq = {
+      "@context": "https://schema.org", "@type": "FAQPage",
+      mainEntity: faqItems().map((it) => ({ "@type": "Question", name: it.q, acceptedAnswer: { "@type": "Answer", text: it.a } }))
+    };
     if (place && !C.concept) data.address = { "@type": "PostalAddress", streetAddress: C.address, addressLocality: C.city, addressCountry: "XK" };
     const el = document.createElement("script");
     el.type = "application/ld+json";
     el.textContent = JSON.stringify(data);
     document.head.appendChild(el);
+    const fq = document.createElement("script");
+    fq.type = "application/ld+json";
+    fq.textContent = JSON.stringify(faq);
+    document.head.appendChild(fq);
   }
 
   /* ======================================================================
@@ -1442,6 +1590,9 @@
     renderMenu();
     renderDial();
     renderContact();
+    renderFaq();
+    renderFinaleFacts();
+    renderFooter();
     $$(".js-concept").forEach((el) => { el.hidden = !C.concept; el.textContent = t("concept"); });
   }
 
@@ -1449,6 +1600,7 @@
      Init
      ====================================================================== */
   $$(".js-ig").forEach((a) => (a.href = igUrl));
+  $$(".js-ig-handle").forEach((el) => (el.textContent = "@" + C.instagram));
   if (C.phone) {
     const d = $(".js-dock-contact");
     d.href = telHref;
@@ -1488,5 +1640,5 @@
   measure();
   onScroll();
   finishLoading();
-  setInterval(() => { renderStatus(); renderDial(); }, 60_000);
+  setInterval(() => { renderStatus(); renderDial(); renderFinaleFacts(); renderFooter(); }, 60_000);
 })();

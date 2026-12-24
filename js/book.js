@@ -192,6 +192,16 @@
     if (state.date) parts.push(fmtDate(state.date));
     if (state.time) parts.push(state.time);
     $("#sumMain").textContent = s ? `${s.name} · ${price(s.price)}` : t("pickService");
+    // the card version on wide screens spells every choice out
+    $("#sumTitle").textContent = t("sumTitle");
+    const row = (k, v, cls = "") => `<div class="${cls}${v ? "" : " is-empty"}"><dt>${esc(k)}</dt><dd>${esc(v || "–")}</dd></div>`;
+    $("#sumRows").innerHTML = [
+      row(t("msgService"), s ? s.name : ""),
+      row(t("msgDate"), state.date ? fmtDate(state.date) : ""),
+      row(t("msgTime"), state.time || ""),
+      row(t("sumLen"), s ? `${s.min} ${t("min")}` : ""),
+      row(t("sumTotal"), s ? price(s.price) : "", "is-total")
+    ].join("");
     $("#sumSub").textContent = parts.join(" · ") || (s ? `${s.min} ${t("min")}` : "");
     $("#sendLabel").textContent = waNumber ? t("submitWa") : t("submitIg");
     $("#fine").textContent = waNumber ? t("fineWa") : t("fineIg");

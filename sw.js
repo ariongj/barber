@@ -3,7 +3,7 @@
  * Network first: visitors always get the latest version, and the cache is only used
  * when the network is unavailable. Change CACHE to clear old copies after a big update.
  */
-const CACHE = "prive-v2";
+const CACHE = "prive-v3";
 const CORE = [
   "./", "index.html", "book.html",
   "css/styles.css", "css/book.css",

@@ -257,8 +257,25 @@
           <div class="tabs reveal" role="tablist" aria-label="Kategoritë" id="menuTabs"></div>
         </div>
         <ol class="menu__list" id="menuList"></ol>
+        <div class="mpeek" id="mpeek" aria-hidden="true"><img alt="" decoding="async" /><b></b><small></small></div>
         <p class="menu__note reveal" data-i18n="menu.note">Çmimet janë në euro dhe përfshijnë larjen. Për flokë shumë të gjata ose dizajne të veçanta, pyet në studio.</p>
         <p class="concept-tag js-concept" hidden></p>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="faq" id="faq" aria-labelledby="faqTitle">
+      <div class="container faq__grid">
+        <div class="faq__head">
+          <p class="kicker reveal"><span class="kicker__n">06</span><span data-i18n="faq.kicker">Pyetje</span></p>
+          <h2 id="faqTitle" class="h2 reveal" data-i18n-html="faq.title">Pyetje <em>të shpeshta</em></h2>
+          <p class="section-head__lead reveal" data-i18n="faq.lead">Ato që na pyesin më shpesh para vizitës së parë, shkurt.</p>
+          <div class="faq__ask reveal">
+            <span data-i18n="faq.ask">Ke një pyetje tjetër?</span>
+            <a class="btn btn--bone" id="faqAsk" href="https://ig.me/m/privehairstudioks" target="_blank" rel="noopener"></a>
+          </div>
+        </div>
+        <div class="faq__list reveal" id="faqList"></div>
       </div>
     </section>
 
@@ -266,7 +283,7 @@
     <section class="visit" id="visit" aria-labelledby="visitTitle">
       <div class="container">
         <div class="section-head">
-          <p class="kicker reveal"><span class="kicker__n">06</span><span data-i18n="visit.kicker">Vizito</span></p>
+          <p class="kicker reveal"><span class="kicker__n">07</span><span data-i18n="visit.kicker">Vizito</span></p>
           <h2 id="visitTitle" class="h2 reveal" data-i18n-html="visit.title">Orari <em>&amp; lokacioni</em></h2>
         </div>
         <div class="visit__grid">
@@ -292,25 +309,56 @@
       <div class="container finale__inner">
         <h2 class="finale__title reveal" id="finaleTitle" data-i18n-html="finale.title">Karrigia <em>të pret.</em></h2>
         <a class="btn btn--red btn--xl reveal" href="book.html" data-magnetic data-i18n="cta.book">Rezervo termin</a>
+        <ul class="finale__facts reveal" id="finaleFacts"></ul>
       </div>
-      <div class="finale__word" aria-hidden="true">PRIVÉ</div>
+      <!-- the outline fills with barber-pole stripes as the page reaches its end -->
+      <div class="finale__word" aria-hidden="true">
+        <span class="finale__outline">PRIVÉ</span>
+        <span class="finale__fill"><span>PRIVÉ</span></span>
+      </div>
     </section>
   </main>
 
   <footer class="footer">
-    <div class="container footer__inner">
-      <span class="footer__brand">PRIVÉ <small>Hair Studio</small></span>
-      <nav class="footer__nav" aria-label="Footer">
-        <a href="#lab">Fade Lab</a>
-        <a href="#lookbook" data-i18n="nav.looks">Stilet</a>
-        <a href="#finder" data-i18n="nav.finder">Gjej stilin</a>
-        <a href="#menu" data-i18n="nav.menu">Çmimet</a>
-        <a href="#visit" data-i18n="nav.visit">Vizito</a>
-        <a class="js-ig" href="https://www.instagram.com/privehairstudioks/" target="_blank" rel="noopener">Instagram ↗</a>
-      </nav>
-      <button type="button" class="footer__install js-install" hidden><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg><span data-i18n="app.install">Instaloje si aplikacion</span></button>
-      <p class="concept-tag js-concept" hidden></p>
-      <p class="footer__copy">© <span id="year">2026</span> Privé Hair Studio</p>
+    <div class="container">
+      <div class="footer__grid">
+        <div class="footer__col footer__col--brand">
+          <a class="footer__brand" href="#top">PRIVÉ <small>Hair Studio</small></a>
+          <p class="footer__tag" data-i18n="footer.tag">Një klient, një karrige, vëmendje e plotë.</p>
+          <a class="footer__ig js-ig" href="https://www.instagram.com/privehairstudioks/" target="_blank" rel="noopener">
+            <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>
+            <span class="js-ig-handle">@privehairstudioks</span>
+          </a>
+        </div>
+        <div class="footer__col footer__col--studio">
+          <h3 class="footer__h" data-i18n="footer.studio">Studio</h3>
+          <ul class="footer__list" id="footerContact"></ul>
+        </div>
+        <div class="footer__col footer__col--hours">
+          <h3 class="footer__h" data-i18n="footer.hours">Orari</h3>
+          <ul class="footer__hours" id="footerHours"></ul>
+        </div>
+        <nav class="footer__col footer__col--site" aria-label="Footer">
+          <h3 class="footer__h" data-i18n="footer.site">Faqja</h3>
+          <ul class="footer__list footer__nav">
+            <li><a href="#lab">Fade Lab</a></li>
+            <li><a href="#lookbook" data-i18n="nav.looks">Stilet</a></li>
+            <li><a href="#finder" data-i18n="nav.finder">Gjej stilin</a></li>
+            <li><a href="#menu" data-i18n="nav.menu">Çmimet</a></li>
+            <li><a href="#faq" data-i18n="nav.faq">Pyetje</a></li>
+            <li><a href="#visit" data-i18n="nav.visit">Vizito</a></li>
+            <li><a href="book.html" data-i18n="cta.bookShort">Rezervo</a></li>
+          </ul>
+        </nav>
+      </div>
+      <div class="footer__bottom">
+        <p class="footer__copy">© <span id="year">2026</span> Privé Hair Studio</p>
+        <p class="concept-tag js-concept" hidden></p>
+        <div class="footer__actions">
+          <button type="button" class="footer__install js-install" hidden><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg><span data-i18n="app.install">Instaloje si aplikacion</span></button>
+          <a class="footer__top" href="#top"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg><span data-i18n="footer.top">Lart</span></a>
+        </div>
+      </div>
     </div>
   </footer>
 
